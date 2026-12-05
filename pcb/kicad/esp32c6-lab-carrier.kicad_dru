@@ -1,0 +1,15 @@
+(version 1)
+# Isolamento rinforzato 230 V: >= 6 mm tra rete e bassa tensione (rame e fori)
+(rule "MAINS vs SELV"
+  (condition "A.NetClass == 'MAINS' && B.NetClass != 'MAINS'")
+  (constraint clearance (min 6mm))
+  (constraint hole_clearance (min 6mm)))
+# Rete verso bordo scheda e fresatura
+(rule "MAINS vs bordo"
+  (condition "A.NetClass == 'MAINS'")
+  (constraint edge_clearance (min 3mm)))
+# Distanza tra conduttori di rete (isolamento funzionale tra i poli)
+(rule "MAINS L-N"
+  (condition "A.NetClass == 'MAINS' && B.NetClass == 'MAINS'")
+  (constraint clearance (min 2.4mm))
+  (constraint hole_clearance (min 2.4mm)))

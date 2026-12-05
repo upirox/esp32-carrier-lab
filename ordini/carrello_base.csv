@@ -1,0 +1,17 @@
+Quantity,DigiKey Part Number,Manufacturer Part Number,Manufacturer,Customer Reference
+12,,37211000411,Littelfuse,F1 F2 fusibile TR5 T1A 250V (2 di scorta)
+10,,56000001009,Littelfuse,F1 F2 zoccolo TR5
+6,,MOV-10D471K,Bourns,RV1 varistore 10D471K
+6,,EEU-FR1A471,Panasonic,C2 470uF 10V passo 3.5
+15,,CL21B104KBCNNNC,Samsung Electro-Mechanics,C3 C4 100nF 0805
+10,,RC0805FR-071KL,YAGEO,R1 1k 0805
+15,,RC0805FR-0710KL,YAGEO,R2 R6 10k 0805
+10,,RC0805FR-0715KL,YAGEO,R3 15k 0805
+15,,RC0805FR-07100KL,YAGEO,R4 R5 100k 0805
+8,,LTST-C171GKT,Lite-On,D2 LED verde 0805
+6,B340A-FDICT-ND,B340A-13-F,Diodes Incorporated,D1 Schottky 3A 40V SMA (DO-214AC)
+8,4878-BAT54WSCT-ND,BAT54WS,Diotec Semiconductor,D3 BAT54WS SOD-323F Diotec (sostituisce BAT54HT1G)
+20,,PPTC161LFBN-RC,Sullins,U1 zoccolo DevKit 1x16 femmina (4 per scheda)
+2,,PREC040SAAN-RC,Sullins,JP1 e J6 strip maschio 1x40 da tagliare
+6,,QPC02SXGN-RC,Sullins,JP1 jumper
+5,EG2362-ND,100SP1T2B4M6QE,E-Switch,SW1 interruttore levetta angolo retto 5A

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+pcb/generatori/generato/
+pcb/generatori/logo/check.png
+# KiCad: backup e file temporanei
+*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
+# uscite di produzione
+gerber/
+*.stl
+secrets.yaml

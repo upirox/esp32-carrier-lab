@@ -1,0 +1,28 @@
+Riferimenti;Q.ta;Valore;Impronta;Note;Opzionale
+J1;1;AC 230V;TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal;Morsetto 2 poli passo 5,08 mm, 250 V;
+F1 F2;2;T1A 250V;Fuse:Fuseholder_TR5_Littelfuse_No560_No460;Fusibile TR5 ritardato 1 A + zoccolo TR5;
+RV1;1;10D471K;Varistor:RV_Disc_D12mm_W4.5mm_P7.5mm;Varistore 10 mm 470 V (300 VAC);
+C1;1;100nF X2;Capacitor_THT:C_Rect_L13.0mm_W5.0mm_P10.00mm_FKS3_FKP3_MKS4;Opzionale: condensatore X2 305 VAC passo 10 mm;SI
+PS1;1;IRM-10-5 / HLK-5M05B;carrier:PSU_MeanWell_IRM-10_HiLink_HLK-5M05;Montare UNO dei due. Con UPS usare IRM-10-5 (2 A);
+C2;1;470uF 10V;Capacitor_THT:CP_Radial_D8.0mm_P3.50mm;Elettrolitico low-ESR 105 C;
+C3;1;100nF;Capacitor_SMD:C_0805_2012Metric;X7R 0805;
+R1;1;1k;Resistor_SMD:R_0805_2012Metric;0805;
+D2;1;LED verde;LED_SMD:LED_0805_2012Metric;LED 0805, presenza 5 V;
+U2;1;PowerBoost 1000C;carrier:Adafruit_PowerBoost_1000C_Socket;"Opzionale. Header femmina 1x8 2,54 mm; PowerBoost con pin maschio sotto. Distanziali M2,5";SI
+JP1;1;BYPASS UPS;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Pin header 1x2 + jumper: CHIUSO se non c'e' UPS;
+J5;1;UPS esterno;TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-7-3.5-H_1x07_P3.50mm_Horizontal;Opzionale: modulo UPS generico (IN+, GND, OUT+, GND, BAT, LBO, EN);SI
+D1;1;SS34;Diode_SMD:D_SMA;Schottky 3 A 40 V SMA (B340A): protegge da ritorno USB;
+R2;1;10k;Resistor_SMD:R_0805_2012Metric;Partitore rete presente;
+R3;1;15k;Resistor_SMD:R_0805_2012Metric;5 V -> 3,0 V;
+R4;1;100k;Resistor_SMD:R_0805_2012Metric;Partitore batteria 1:2;
+R5;1;100k;Resistor_SMD:R_0805_2012Metric;;
+C4;1;100nF;Capacitor_SMD:C_0805_2012Metric;Filtro ADC;
+D3;1;BAT54;Diode_SMD:D_SOD-323;Traslatore LBO (4,2 V) -> 3,3 V;
+R6;1;10k;Resistor_SMD:R_0805_2012Metric;Pull-up;
+J6;1;SENSE;Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical;Da collegare con dupont al GPIO scelto;
+U1;1;ESP32-C6-DevKitC-1;carrier:ESP32-C6-DevKitC-1_Socket_Dupont;4x header femmina 1x16 2,54 mm (o 2x 2x16);
+J3;1;USCITE 5V/3V3;TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal;Morsetto passo 5,08 mm;
+SW1;1;ON/OFF 5V;carrier:Toggle_Switch_100SP1T2B4M6QE;Levetta ad angolo retto E-Switch 100SP1T2B4M6QE, 5 A: spegne DevKit e uscite, l'UPS continua a caricare;
+J8;1;GPIO lato TX;TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-14-3.5-H_1x14_P3.50mm_Horizontal;Opzionale: morsetto passo 3,5 mm;SI
+J9;1;GPIO lato 3V3;TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-15-3.5-H_1x15_P3.50mm_Horizontal;Opzionale: morsetto passo 3,5 mm;SI
+H1 H2 H3 H4;4;M3;MountingHole:MountingHole_3.2mm_M3;Foro M3 fissaggio;
