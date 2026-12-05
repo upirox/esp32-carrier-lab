@@ -159,11 +159,13 @@ module base() {
         kbox(x1+wall-0.5, x1+wall+7.2, ky-4, ky+4, 0, H);
         kbox(x1+wall+0.3, x1+wall+7.2, ky-4, ky+4, H-1, rim_h+1);   // 0,3 mm dal bordo del vassoio
       }
-      // cerniera: battuta continua (fermo a 180 gradi) + nocche della base
-      hext(y0-wall, L) polygon([[-4,-4],[4.5,-4],[4.5,-18.5],[-4,-10]]);
+      // cerniera: nocche della base, ciascuna con la sua battuta (fermo a 180 gradi).
+      // La battuta c'e' solo sotto le nocche della base: in corrispondenza delle nocche
+      // del coperchio deve restare libero lo spazio per il loro raccordo a 45 gradi.
       for (i = [0:2:hinge_n-1]) hext(y0-wall + i*(seg+hinge_gap), seg) {
         circle(r=hinge_r);
         translate([-3, -4.5]) square([7.5, 4.5]);
+        polygon([[-4,-4],[4.5,-4],[4.5,-18.5],[-4,-10]]);
       }
     }
     // perno cerniera
@@ -244,9 +246,11 @@ module lid() {
       // blocchetti per le viti della barra (oltre la testa della breadboard)
       for (kx = blk_x) kbox(kx-7, kx+7, cl_b0+0.5, tray_y1+0.5, hz(blk_h), blk_h+0.5);
       // nocche del coperchio
-      for (i = [1:2:hinge_n-1]) hext(y0-wall + i*(seg+hinge_gap), seg) {
+      // nocche del coperchio a goccia: il raccordo a 45 gradi verso il bordo le rende
+      // stampabili senza supporti (coperchio stampato con il piano sul piatto)
+      for (i = [1:2:hinge_n-1]) hext(y0-wall + i*(seg+hinge_gap), seg) hull() {
         circle(r=hinge_r);
-        square([hinge_off+rim_t, 3.2]);
+        translate([hinge_off, 0]) square([rim_t, hinge_off + hinge_r*sqrt(2)]);
       }
     }
     hext(y0-wall-1, L+2) circle(d=pin_d);
