@@ -85,3 +85,12 @@ alla stessa tensione prima di inserirle.
 [`esphome/carrier-c6-sht45-led.yaml`](esphome/carrier-c6-sht45-led.yaml): SHT45 su I²C (GPIO21/22) e LED RGB della
 DevKit (GPIO8) che diventa blu, giallo o rosso secondo la temperatura. Chiavi e password vanno in `secrets.yaml`
 (`api_encryption_key`, `wifi_ssid`, `wifi_password`, `fallback_ap_password`).
+
+## Licenza
+
+Uso libero, **a proprio rischio e senza alcuna garanzia** (dettagli in [`LICENSE`](LICENSE)):
+
+- **hardware** (PCB, scatole, BOM, immagini): [CERN-OHL-P-2.0](LICENSE-HARDWARE);
+- **software** (script Python, configurazioni ESPHome): [MIT](LICENSE-SOFTWARE).
+
+Il logo *oxid* è escluso dalle licenze: nelle versioni derivate va rimosso.

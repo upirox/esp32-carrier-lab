@@ -1,0 +1,21 @@
+Questo repository usa due licenze permissive, entrambe SENZA ALCUNA GARANZIA:
+chi usa, costruisce o modifica questi progetti lo fa a proprio rischio.
+
+- Hardware: progetto KiCad (pcb/kicad), scatole OpenSCAD (case/), distinta
+  componenti, carrelli e immagini
+  -> CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0),
+     testo completo in LICENSE-HARDWARE
+
+- Software: script Python (pcb/generatori, case/*/*.py, case/strumenti)
+  e configurazioni ESPHome (esphome/)
+  -> MIT License, testo completo in LICENSE-SOFTWARE
+
+Copyright (c) 2026 upirox
+
+Escluso dalle licenze: il logo "oxid" (pcb/generatori/logo/oxid-engrave.svg
+e le sue copie in serigrafia e nelle incisioni delle scatole) non e' concesso
+in licenza. Chi realizza o distribuisce versioni derivate deve rimuoverlo.
+
+ATTENZIONE: la scheda lavora con la tensione di rete a 230 V, che puo' essere
+mortale. Montaggio, collaudo e uso richiedono competenza e vanno fatti a
+proprio rischio e sotto la propria responsabilita'.
