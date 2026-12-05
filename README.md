@@ -17,7 +17,7 @@ e scatole stampabili in 3D (OpenSCAD).
 | [`pcb/LEGGIMI.md`](pcb/LEGGIMI.md) | Descrizione della scheda, disposizione e note di montaggio |
 | [`pcb/BOM.csv`](pcb/BOM.csv) | Distinta componenti |
 | [`pcb/generatori/`](pcb/generatori) | Script Python che generano schema e piazzamento (base non sbrogliata) |
-| [`ordini/`](ordini) | Carrelli DigiKey in CSV (base, opzionali, contatti per le culle 18650) |
+| [`ordini/`](ordini) | Carrelli DigiKey in CSV (componenti base e opzionali) |
 | [`case/v1/`](case/v1) | Scatola v1: coperchio fisso con sportello, code di rondine per le breadboard sui lati |
 | [`case/v2/`](case/v2) | Scatola v2: coperchio-vassoio a cerniera per le breadboard, culle per 2 × 18650, copertura fissa 230 V |
 | [`case/strumenti/`](case/strumenti) | Script di controllo e disegni di verifica |
@@ -68,10 +68,13 @@ da `pcb/generatori/`.
 
 **v2** — [`case/v2/esp32c6-lab-carrier-case-v2.scad`](case/v2/esp32c6-lab-carrier-case-v2.scad)
 - parti: `base`, `lid`, `cover`, `clamp`, `knob` (anteprime: `all`, `open`);
-- +5 mm tra PCB e vano batteria; **culle per 2 × 18650 in parallelo** con contatti a piastrina e linguetta;
+- +5 mm tra PCB e vano batteria; **culle per 2 × 18650 in parallelo** con contatti a piastrina 13 × 11 mm
+  con linguetta a saldare (molla per il −, cupola per il +), montati con la linguetta verso l'alto;
 - **coperchio-vassoio a cerniera** sul lato dell'antenna (perno in filamento da 1,75 mm): aperto a 180° appoggia
-  su una battuta e diventa il piano per una breadboard intera o due mezze;
-- la breadboard si blocca tra un dentino sul bordo e una **barra di serraggio** con inserti a caldo M3 e pomelli;
+  su una battuta e diventa il piano per una **breadboard doppia 165 × 90 mm**;
+- la breadboard entra sotto due dentini (lato cerniera e lato corto verso la batteria) e viene spinta e trattenuta
+  da una **barra di serraggio** sul lato corto opposto, con inserti a caldo M3 (5,7 × Ø4,6) e due pomelli
+  per viti **M3 × 20 a testa esagonale** (vedi `v2_vassoio_doppia.png`);
 - **copertura fissa della zona 230 V**, che resta montata anche con il coperchio aperto;
 - cavo batteria → PowerBoost sotto la PCB, lontano dalla zona di rete (vedi `v2_fili_batteria.png`).
 

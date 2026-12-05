@@ -81,18 +81,21 @@ hinge_n   = 9;     // segmenti (dispari: base agli estremi)
 hinge_gap = 0.4;
 
 // breadboard: bloccata tra il bordo lato cerniera e una barra di serraggio (2 viti M3)
-bb_w    = 55;      // larghezza breadboard (mezza e intera)
-bb_tab  = 1.5;     // linguette maschio, rivolte verso la barra
+// breadboard doppia 165 x 90: lato lungo contro il bordo lato cerniera, una testa contro il bordo
+// corto lato batteria (entrambi con dentino), l'altra testa spinta e trattenuta dalla barra
+bb_w    = 90;      // larghezza breadboard
+bb_len  = 165;     // lunghezza breadboard
+bb_tab  = 1.5;     // eventuali linguette sulla testa verso la barra
 bb_lip  = 9.1;     // altezza dal fondo del vassoio del dentino di ritenuta (breadboard 8,5-9 mm)
-rim_lip = 1.2;     // dentino sul bordo lato cerniera (lato liscio della breadboard)
+rim_lip = 1.2;     // dentini sul bordo lato cerniera e sul bordo corto lato batteria
 cl_lip  = 3;       // dentino della barra (copre le linguette e 1,5 mm di breadboard)
-cl_w    = 15;  cl_h0 = 5;  cl_h1 = 11;   // barra: larghezza, quota sotto/sopra dal fondo
-blk_x   = [50, 64];   blk_h = 5;          // blocchetti con inserto filettato M3 in ottone
-scr_x   = 57;                             // asse viti M3
+cl_w    = 12;  cl_h0 = 5;  cl_h1 = 11;   // barra: larghezza, quota sotto/sopra dal fondo
+blk_x   = [12, 68];   blk_h = 5;          // blocchetti (asse viti) con inserto filettato M3 in ottone
 m3_hole = 3.4;
 // inserto a caldo M3: foro e profondita' (tipo M3 x 5,7, diametro 4,6 -> foro 4,0;
 // per inserti M3 x 4 diametro 5 usare ins_d = 4.2, ins_l = 4)
 ins_d = 4.0;  ins_l = 5.7;
+hex_af = 5.7;   // sede della testa esagonale M3 (chiave 5,5 + gioco)
 
 // ---------- copertura fissa zona 230 V ----------
 cov_z  = 32.5 - 0;            // sotto: alimentatore alto 21,5 mm sul PCB (top 31,5)
@@ -117,8 +120,10 @@ lug_x = x1 + wall + 3.6;
 cov_posts = [[x0+2.8, y0+2.8, 6], [x0+2.8, 24, 6], [40, bw0+2.3, 5], [72, bw0+2.3, 5]];
 tray_y0 = y0 - wall + rim_t;  tray_y1 = y1 + wall - rim_t;  tc = (tray_y0 + tray_y1)/2;
 rim_in  = x0 - wall + rim_t;            // faccia interna del bordo lato cerniera
-blk_y   = [tc-55, tc+55];               // blocchetti (e viti della barra)
-cl_len  = 160;                          // barra: copre una intera o due mezze
+bb_y1   = tray_y0 + bb_len;            // testa della breadboard verso la barra
+cl_b0   = bb_y1 + bb_tab;               // faccia della barra che spinge (posizione nominale)
+scr_y   = cl_b0 + cl_w/2;               // asse viti M3 della barra
+cl_x0   = rim_in + 1;  cl_x1 = rim_in + bb_w - 1;   // estensione della barra
 cell_z  = floor_t + 1 + cell_d/2;       // asse celle
 cells_y = [(y0+bw1)/2 - 10.5, (y0+bw1)/2 + 10.5];
 // quota "h" sopra il fondo del vassoio aperto  ->  z a coperchio chiuso
@@ -243,10 +248,11 @@ module lid() {
         kbox(inlet_kx-5, inlet_kx+5, y0-1, y0+inlet_pad+1, H-lip_h-1, lip_h+1);   // rinforzo C8
         kbox(part_kx-0.3, part_kx+2.3, y0-1, y0+3, H-lip_h-1, lip_h+1);          // divisoria
       }
-      // dentino di ritenuta sul bordo lato cerniera (la breadboard ci entra sotto)
+      // dentini di ritenuta: bordo lato cerniera e bordo corto lato batteria (la breadboard ci entra sotto)
       kbox(rim_in-0.5, rim_in+rim_lip, tray_y0, tray_y1, H, hz(bb_lip)-H);
-      // blocchetti per le viti della barra (oltre l'ingombro della breadboard)
-      for (ky = blk_y) kbox(blk_x[0], blk_x[1], ky-7, ky+7, hz(blk_h), blk_h+0.5);
+      kbox(rim_in, x1+wall-rim_t, tray_y0-0.5, tray_y0+rim_lip, H, hz(bb_lip)-H);
+      // blocchetti per le viti della barra (oltre la testa della breadboard)
+      for (kx = blk_x) kbox(kx-7, kx+7, cl_b0+0.5, tray_y1+0.5, hz(blk_h), blk_h+0.5);
       // nocche del coperchio
       for (i = [1:2:hinge_n-1]) hext(y0-wall + i*(seg+hinge_gap), seg) {
         circle(r=hinge_r);
@@ -257,7 +263,7 @@ module lid() {
     // viti di chiusura
     for (ky = lugs) { kcyl(lug_x, ky, Ht-1, lid_t+2, m2_hole); kcyl(lug_x, ky, Ht+lid_t-1.2, 2, m2_head); }
     // blocchetti barra: foro cieco per l'inserto a caldo (scende nel piano, che resta chiuso sotto)
-    for (ky = blk_y) kcyl(scr_x, ky, hz(blk_h)-1, ins_l+2, ins_d);
+    for (kx = blk_x) kcyl(kx, scr_y, hz(blk_h)-1, ins_l+2, ins_d);
     // feritoie sopra l'alimentatore
     for (x = [42:4:74]) kbox(x, x+1.6, 6, 24, Ht-1, lid_t+2);
     // incisioni
@@ -287,32 +293,33 @@ module cover() {
 }
 
 // =================== BARRA DI SERRAGGIO ===================
-// In coordinate del coperchio chiuso (si ribalta con lui). b0 = faccia che spinge la breadboard.
-cl_b0 = rim_in + bb_w + bb_tab;          // posizione nominale
+// In coordinate del coperchio chiuso (si ribalta con lui). Attraversa il vassoio sul lato corto lato DevKit;
+// b0 = faccia che spinge la testa della breadboard verso il bordo corto opposto.
 module clamp(b0 = cl_b0) {
   difference() {
     union() {
-      kbox(b0, b0+cl_w, tc-cl_len/2, tc+cl_len/2, hz(cl_h1), cl_h1-cl_h0);   // corpo, appoggia sui blocchetti
-      kbox(b0-cl_lip, b0+0.5, tc-cl_len/2, tc+cl_len/2, hz(cl_h1), cl_h1-bb_lip);   // dentino sopra le linguette
+      kbox(cl_x0, cl_x1, b0, b0+cl_w, hz(cl_h1), cl_h1-cl_h0);              // corpo, appoggia sui blocchetti
+      kbox(cl_x0, cl_x1, b0-cl_lip, b0+0.5, hz(cl_h1), cl_h1-bb_lip);       // dentino sopra la testa
     }
-    // asole: la barra si sposta di +-4 mm attorno alla posizione nominale
-    for (ky = blk_y) hull() for (dx = [scr_x-b0-4, scr_x-b0+4])
-      kcyl(b0+dx, ky, hz(cl_h1)-1, cl_h1-cl_h0+2, m3_hole);
+    // asole: la barra si sposta di +-4 mm lungo il vassoio
+    for (kx = blk_x) hull() for (dy = [-4, 4]) kcyl(kx, scr_y+dy, hz(cl_h1)-1, cl_h1-cl_h0+2, m3_hole);
     // smusso d'invito sotto il dentino
-    translate([b0-cl_lip, -(tc+cl_len/2)-1, hz(bb_lip)]) rotate([-90,0,0]) linear_extrude(cl_len+2)
-      polygon([[0,0],[0,-0.01],[cl_lip-0.01,-0.01],[0,0.8]]);
+    translate([cl_x0-1, -(b0-cl_lip), hz(bb_lip)]) rotate([0,90,0]) linear_extrude(cl_x1-cl_x0+2)
+      polygon([[-0.01,0],[0.8,0],[-0.01,-(cl_lip-0.01)]]);
   }
 }
-// pomello per vite M3 x 16 a testa cilindrica (brugola, DIN 912): la testa si affonda a caldo
-// nella sede leggermente piu' stretta, come un inserto (la zigrinatura della testa fa presa)
+// pomello per vite M3 x 20 a testa esagonale (ISO 4017, chiave 5,5): la testa entra nella sede
+// esagonale dall'alto e non puo' girare; una goccia di colla la tiene in posizione.
+// Gambo libero sotto il pomello: 20 - (knob_h - 2,4) = 12,4 mm -> 6 nella barra + 6,4 nell'inserto
+knob_h = 10;
 module knob() {
   difference() {
     union() {
-      cylinder(h=7, d=12);
-      for (a = [0:30:330]) rotate(a) translate([6,0,0]) cylinder(h=7, d=2.4, $fn=12);
+      cylinder(h=knob_h, d=12);
+      for (a = [0:30:330]) rotate(a) translate([6,0,0]) cylinder(h=knob_h, d=2.4, $fn=12);
     }
-    translate([0,0,-1]) cylinder(h=9, d=m3_hole);
-    translate([0,0,7-3.2]) cylinder(h=4, d=5.2);
+    translate([0,0,-1]) cylinder(h=knob_h+2, d=m3_hole);
+    translate([0,0,knob_h-2.4]) cylinder(h=3, d=hex_af/cos(30), $fn=6);
   }
 }
 
@@ -342,9 +349,9 @@ if (part == "all")  { base(); %ghost(); color("orange",0.7) translate([0,0,0.2])
                       color("silver",0.5) translate([0,0,0.2]) lid(); }
 if (part == "open") { base(); %ghost(); color("orange",0.7) cover(); color("silver",0.6) opened() lid();
                       color("gold",0.8) opened() clamp();
-                      for (ky = blk_y) color("gold") opened() translate([scr_x, -ky, hz(cl_h1)]) rotate([180,0,0]) knob();
-                      // breadboard intera: lato liscio contro il bordo lato cerniera, linguette verso la barra
-                      %color("white",0.6) opened() kbox(rim_in, rim_in+bb_w, tc-82.5, tc+82.5, hz(8.5), 8.5); }
+                      for (kx = blk_x) color("gold") opened() translate([kx, -scr_y, hz(cl_h1)]) rotate([180,0,0]) knob();
+                      // breadboard doppia 165 x 90: contro il bordo lato cerniera e il bordo corto lato batteria
+                      %color("white",0.6) opened() kbox(rim_in, rim_in+bb_w, tray_y0, bb_y1, hz(8.5), 8.5); }
 '''
 open(os.path.join(HERE, 'esp32c6-lab-carrier-case-v2.scad'), 'w').write(scad + '\n' + logo_scad)
 print('ok', len(pts), 'logo polys')
