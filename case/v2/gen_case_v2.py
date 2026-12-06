@@ -55,8 +55,9 @@ saddles  = [32, 54, 72];
 fit     = 0.3;
 // viti M2
 m2_hole = 2.4;  m2_head = 4.2;  nut_af = 4.4;  nut_h = 2.0;
-// dado M2 annegato nelle colonnine di chiusura: si inserisce durante una pausa di stampa
-nut_e_af = 4.2;  nut_e_h = 2.0;
+// inserto filettato M2 in ottone, a caldo, in cima alle colonnine di chiusura
+// (tipo M2 x 4, diametro 3,6 -> foro 3,2; per altri inserti cambiare qui)
+ins2_d = 3.2;  ins2_l = 4;
 lug_s   = 10;      // lato delle colonnine di chiusura
 m2_tap  = 1.8;     // M2 autofilettante (copertura 230 V)
 self_tap = 2.6;    // distanziali PCB: M3 autofilettante
@@ -121,7 +122,6 @@ seg = (L - (hinge_n-1)*hinge_gap) / hinge_n;
 // viti di chiusura sul lato morsetti (orecchie esterne)
 lugs = [y0+6, y1-6];
 lug_x = x1 + wall + lug_s/2;
-nut_top = Ht - 6;                       // cielo della sede del dado annegato (pausa di stampa qui)
 // colonnine copertura 230 V
 cov_posts = [[x0+2.8, y0+2.8, 6], [x0+2.8, 24, 6], [40, bw0+2.3, 5], [72, bw0+2.3, 5]];
 tray_y0 = y0 - wall + rim_t;  tray_y1 = y1 + wall - rim_t;  tc = (tray_y0 + tray_y1)/2;
@@ -195,8 +195,8 @@ module base() {
     for (p = cov_posts) kcyl(p[0], p[1], cov_z-10, 11, m2_tap);
     for (ky = lugs) {
       kcyl(lug_x, ky, Ht-14, 15, m2_hole);
-      // sede chiusa del dado M2: si mette in pausa la stampa a nut_top e si inserisce il dado
-      translate([lug_x, -ky, nut_top-nut_e_h]) rotate([0,0,30]) cylinder(h=nut_e_h, d=nut_e_af/cos(30), $fn=6);
+      // foro per l'inserto M2 a caldo, dalla cima della colonnina
+      kcyl(lug_x, ky, Ht-ins2_l-1, ins2_l+2, ins2_d);
     }
     // parete vano abbassata nel tratto rete: ci appoggia la copertura 230 V
     kbox(x0, part_kx, bw1-0.01, bw0+0.01, cov_z, H);

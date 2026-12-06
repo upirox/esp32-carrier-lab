@@ -77,8 +77,7 @@ da `pcb/generatori/`.
   per viti **M3 × 20 a testa esagonale**; allentando i pomelli la barra arretra di 5 mm e la breadboard si sfila
   senza smontarla;
 - **copertura fissa della zona 230 V**, che resta montata anche con il coperchio aperto;
-- chiusura con due viti M2 su **dadi annegati** nelle colonnine: metti in pausa la stampa della base a 43 mm
-  (cielo delle sedi), inserisci i dadi e riprendi;
+- chiusura con due viti M2 × 10 su **inserti filettati M2 in ottone**, montati a caldo in cima alle colonnine;
 - due **gambe** sotto il bordo libero del vassoio aperto, dal tavolo al piano del coperchio, con la lingua
   infilata in un'asola: con la breadboard montata la scatola non si ribalta. Quando non servono si infilano
   coricate in una guida nel vassoio e restano nel coperchio anche a scatola chiusa;
