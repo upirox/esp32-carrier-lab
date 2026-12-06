@@ -67,7 +67,7 @@ da `pcb/generatori/`.
 - sportello con le etichette dei GPIO e finestra d'ispezione; coperchio con viti M2 e dadi imprigionati.
 
 **v2** — [`case/v2/esp32c6-lab-carrier-case-v2.scad`](case/v2/esp32c6-lab-carrier-case-v2.scad)
-- parti: `base`, `lid`, `cover`, `clamp`, `knob` (×2), `foot` (×2) (anteprime: `all`, `open`);
+- parti: `base`, `lid`, `cover`, `clamp`, `knob` (×2), `leg` (×2) (anteprime: `all`, `open`);
 - +5 mm tra PCB e vano batteria; **culle per 2 × 18650 in parallelo** con contatti a piastrina 13 × 11 mm
   con linguetta a saldare (molla per il −, cupola per il +), montati con la linguetta verso l'alto;
 - **coperchio-vassoio a cerniera** sul lato dell'antenna (perno in filamento da 1,75 mm): aperto a 180° appoggia
@@ -76,8 +76,9 @@ da `pcb/generatori/`.
   da una **barra di serraggio** sul lato corto opposto, con inserti a caldo M3 (5,7 × Ø4,6) e due pomelli
   per viti **M3 × 20 a testa esagonale** (vedi `v2_vassoio_doppia.png`);
 - **copertura fissa della zona 230 V**, che resta montata anche con il coperchio aperto;
-- due **piedi a clip** sul bordo libero del vassoio aperto, fino al tavolo: con la breadboard montata la scatola
-  non si ribalta;
+- due **gambe** sotto il bordo libero del vassoio aperto, dal tavolo al piano del coperchio, con la lingua
+  infilata in un'asola: con la breadboard montata la scatola non si ribalta. Quando non servono si infilano
+  coricate in una guida nel vassoio e restano nel coperchio anche a scatola chiusa;
 - cavo batteria → PowerBoost sotto la PCB, lontano dalla zona di rete (vedi `v2_fili_batteria.png`).
 
 ![Scatola v2](case/v2/v2_schema.png)

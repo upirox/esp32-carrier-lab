@@ -16,11 +16,11 @@ scad = r'''// ==================================================================
 //  X KiCad punta verso il basso e Y KiCad verso sinistra.
 //  Parti: "base", "lid" (coperchio-vassoio), "cover" (copertura fissa 230 V),
 //         "clamp" (barra di serraggio breadboard), "knob" (pomello, stampane 2),
-//         "foot" (piede a clip per il coperchio aperto, stampane 2),
+//         "leg" (gamba del coperchio aperto, stampane 2),
 //         "all" (chiusa), "open" (coperchio aperto con breadboard)
 //  Esporta ogni parte: imposta part, F6, File > Export > STL.
 // =====================================================================
-part = "all";           // "base" | "lid" | "cover" | "clamp" | "knob" | "foot" | "all" | "open"
+part = "all";           // "base" | "lid" | "cover" | "clamp" | "knob" | "leg" | "all" | "open"
 $fn = 48;
 
 // ---------- PCB ----------
@@ -125,6 +125,7 @@ bb_y1   = tray_y0 + bb_len;            // testa della breadboard verso la barra
 cl_b0   = bb_y1 + bb_tab;               // faccia della barra che spinge (posizione nominale)
 scr_y   = cl_b0 + cl_w/2;               // asse viti M3 della barra
 cl_x0   = rim_in + 1;  cl_x1 = rim_in + bb_w - 1;   // estensione della barra
+bb_x1   = rim_in + bb_w;               // bordo della breadboard verso il bordo libero del vassoio
 cell_z  = floor_t + 1 + cell_d/2;       // asse celle
 cells_y = [(y0+bw1)/2 - 10.5, (y0+bw1)/2 + 10.5];
 // quota "h" sopra il fondo del vassoio aperto  ->  z a coperchio chiuso
@@ -254,6 +255,14 @@ module lid() {
       // dentini di ritenuta: bordo lato cerniera e bordo corto lato batteria (la breadboard ci entra sotto)
       kbox(rim_in-0.5, rim_in+rim_lip, tray_y0, tray_y1, H, hz(bb_lip)-H);
       kbox(rim_in, x1+wall-rim_t, tray_y0-0.5, tray_y0+rim_lip, H, hz(bb_lip)-H);
+      // guida per riporre le gambe: due sponde con dentino, fermo a un capo, dentino d'arresto all'altro
+      kbox(bb_x1+0.3, bb_x1+1.3, st_y0-1.5, st_y1, hz(leg_t+1.4), leg_t+1.4+0.5);
+      kbox(bb_x1+1.3-0.01, bb_x1+1.9, st_y0-1.5, st_y1, hz(leg_t+1.4), 1.0);
+      kbox(x1+wall-rim_t-0.6, x1+wall-rim_t+0.5, st_y0-1.5, st_y1, hz(leg_t+1.4), 1.0);
+      kbox(bb_x1+0.3, x1+wall-rim_t+0.5, st_y0-1.5, st_y0, hz(leg_t+1.4), leg_t+1.4+0.5);
+      kbox(bb_x1+1.3, x1+wall-rim_t, st_y1-1.2, st_y1-0.6, hz(0.3), 0.8);
+      // rinforzi sotto le asole delle gambe (nella striscia libera oltre la breadboard)
+      for (ky = leg_ky) kbox(bb_x1+0.5, x1+wall-rim_t+0.5, ky-5, ky+5, Ht-2, 2.5);
       // blocchetti per le viti della barra (oltre la testa della breadboard)
       for (kx = blk_x) kbox(kx-7, kx+7, cl_b0+0.5, tray_y1+0.5, hz(blk_h), blk_h+0.5);
       // nocche del coperchio
@@ -275,6 +284,9 @@ module lid() {
     hext(y0-wall-1, L+2) circle(d=pin_d);
     // viti di chiusura
     for (ky = lugs) { kcyl(lug_x, ky, Ht-1, lid_t+2, m2_hole); kcyl(lug_x, ky, Ht+lid_t-1.2, 2, m2_head); }
+    // asole per la lingua delle gambe, sulla faccia esterna del piano
+    for (ky = leg_ky) kbox(leg_kx-tng_w/2-pk_clr, leg_kx+tng_w/2+pk_clr, ky-tng_t/2-pk_clr, ky+tng_t/2+pk_clr,
+                           Ht+lid_t-tng_h-0.2, tng_h+1);
     // blocchetti barra: foro cieco per l'inserto a caldo (scende nel piano, che resta chiuso sotto)
     for (kx = blk_x) kcyl(kx, scr_y, hz(blk_h)-1, ins_l+2, ins_d);
     // feritoie sopra l'alimentatore
@@ -336,22 +348,29 @@ module knob() {
   }
 }
 
-// =================== PIEDE A CLIP PER IL COPERCHIO APERTO ===================
-// Con il coperchio aperto e la breadboard, il peso sbilancia la scatola: due piedi si agganciano
-// al bordo libero del vassoio (dita dentro il vassoio, gamba lungo la faccia esterna) e scendono
-// fino al tavolo. Profilo in coordinate del coperchio chiuso (x = kx, y = z): il tavolo, a coperchio
-// aperto, corrisponde a z = 2*H.
-foot_w  = 16;                       // larghezza del piede
-foot_ky = [-20, 85];                // posizione lungo il bordo (lontano da orecchie, barra e blocchetti)
-foot_clr = 0.2;
-module foot2d() {
-  ri = x1 + wall - rim_t;  ro = x1 + wall;           // facce interna ed esterna del bordo libero
-  translate([ri-foot_clr-2, H])            square([2, 8]);                         // dito nel vassoio
-  translate([ri-foot_clr-2, H-2])          square([ro+foot_clr+2 - (ri-foot_clr-2), 2.01]); // ponte sul bordo
-  translate([ro+foot_clr, H-2])            square([2, 2*H - (H-2)]);               // gamba fino al tavolo
-  translate([ro+foot_clr, 2*H-3])          square([8.4, 3]);                       // pattino
+// =================== GAMBE DEL COPERCHIO APERTO ===================
+// Con il coperchio aperto e la breadboard la scatola si sbilancia: due gambe stanno sotto il bordo
+// libero del vassoio, dal tavolo al piano del coperchio, e lo reggono di punta (compressione).
+// La lingua in cima entra in un'asola del piano: tiene la gamba in posizione, non porta il peso.
+// Quando non servono le gambe si infilano, coricate, in una guida nella striscia libera del vassoio
+// (tra breadboard e bordo libero): restano nel coperchio anche a scatola chiusa.
+// Coordinate del coperchio chiuso: a coperchio aperto il tavolo corrisponde a z = 2*H.
+leg_w   = 7;   leg_t = 5;                    // sezione gamba (lungo kx e lungo ky)
+leg_h   = 2*H - (Ht + lid_t);                // dal tavolo al piano del coperchio aperto
+                                             // (se metti i piedini in gomma, aggiungi qui il loro spessore)
+tng_w   = 5;   tng_t = 3;   tng_h = 2.4;     // lingua
+pk_clr  = 0.2;                               // gioco dell'asola
+leg_kx  = (x1+wall-rim_t + bb_x1)/2;         // al centro della striscia tra breadboard e bordo libero
+leg_ky  = [-20, 85];
+st_y0   = -8;  st_y1 = st_y0 + 2*(leg_h+tng_h) + 1.5;   // guida: fermo a st_y0, ingresso a st_y1
+module leg_at(ky) {                          // anteprima, in coordinate del coperchio chiuso
+  kbox(leg_kx-leg_w/2, leg_kx+leg_w/2, ky-leg_t/2, ky+leg_t/2, Ht+lid_t, leg_h);
+  kbox(leg_kx-tng_w/2, leg_kx+tng_w/2, ky-tng_t/2, ky+tng_t/2, Ht+lid_t-tng_h, tng_h+0.1);
 }
-module foot_at(ky0) translate([0, -ky0, 0]) rotate([90,0,0]) linear_extrude(foot_w) foot2d();
+module leg() {                               // da stampare coricata
+  cube([leg_h, leg_w, leg_t]);
+  translate([leg_h-0.1, (leg_w-tng_w)/2, (leg_t-tng_t)/2]) cube([tng_h+0.1, tng_w, tng_t]);
+}
 
 // =================== ingombri (solo anteprima) ===================
 module ghost() {
@@ -374,13 +393,14 @@ if (part == "lid")   rotate([180,0,0]) translate([0,0,-(Ht+lid_t)]) lid();
 if (part == "cover") rotate([180,0,0]) translate([0,0,-(cov_z+cov_t)]) cover();
 if (part == "clamp") translate([0,0,-hz(cl_h1)]) clamp();      // stampata con il dentino sul piatto
 if (part == "knob")  knob();
-if (part == "foot")  linear_extrude(foot_w) translate([-(x1+wall), -H]) foot2d();   // profilo sul piatto
+if (part == "leg")   leg();
 // vista d'insieme: parti sollevate di 0,2 mm (a contatto CGAL segnala "not 2-manifold")
 if (part == "all")  { base(); %ghost(); color("orange",0.7) translate([0,0,0.2]) cover();
                       color("silver",0.5) translate([0,0,0.2]) lid(); }
 if (part == "open") { base(); %ghost(); color("orange",0.7) cover(); color("silver",0.6) opened() lid();
                       color("gold",0.8) opened() clamp();
-                      for (ky = foot_ky) color("green",0.8) opened() foot_at(ky);
+                      for (ky = leg_ky) color("green",0.8) opened() leg_at(ky);
+                      // (le gambe, quando non servono, stanno coricate nella guida del vassoio)
                       for (kx = blk_x) color("gold") opened() translate([kx, -scr_y, hz(cl_h1)]) rotate([180,0,0]) knob();
                       // breadboard doppia 165 x 90: contro il bordo lato cerniera e il bordo corto lato batteria
                       %color("white",0.6) opened() kbox(rim_in, rim_in+bb_w, tray_y0, bb_y1, hz(8.5), 8.5); }
