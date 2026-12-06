@@ -33,9 +33,9 @@ wall    = 2.4;     // spessore pareti
 floor_t = 2.4;     // spessore fondo
 standoff = 6;      // distanza fondo-PCB
 above   = 28;      // pareti base sopra il PCB (il vassoio del coperchio aggiunge rim_h)
-gap_l   = 8;       // lato antenna (cerniera): antenna DevKit sporge 6,4 mm
+gap_l   = 18;      // lato antenna (cerniera): antenna DevKit sporge 6,4 mm; +10 mm per le pieghe dei fili 230 V
 gap_r   = 1;       // lato morsetti: interruttore e morsetti sul bordo
-gap_bot = 7.5;     // lato DevKit: piega cavi morsetti J9
+gap_bot = 12;      // lato DevKit: piega cavi morsetti J9; +4,5 mm perche' la barra possa arretrare
 pcb_gap = 5.5;     // PCB -> parete vano batteria (v1: 0,5 mm; +5 mm)
 bay_wall = 2;
 bay_in  = 47;      // vano: 2 culle per 18650 stampate nel fondo (celle in parallelo)
@@ -55,6 +55,9 @@ saddles  = [32, 54, 72];
 fit     = 0.3;
 // viti M2
 m2_hole = 2.4;  m2_head = 4.2;  nut_af = 4.4;  nut_h = 2.0;
+// dado M2 annegato nelle colonnine di chiusura: si inserisce durante una pausa di stampa
+nut_e_af = 4.2;  nut_e_h = 2.0;
+lug_s   = 10;      // lato delle colonnine di chiusura
 m2_tap  = 1.8;     // M2 autofilettante (copertura 230 V)
 self_tap = 2.6;    // distanziali PCB: M3 autofilettante
 
@@ -91,8 +94,8 @@ bb_lip  = 9.3;     // altezza dal fondo del vassoio dei dentini di ritenuta (bre
 rim_lip = 1.2;     // dentini sul bordo lato cerniera e sul bordo corto lato batteria
 cl_lip  = 3;       // dentino della barra (copre le linguette e 1,5 mm di breadboard)
 cl_w    = 14;  cl_h0 = 5;  cl_h1 = 11;   // barra: corpo 14 + dentino 3 = 17 mm; quota sotto/sopra dal fondo
-cl_trav = 3;                              // corsa delle asole (+-), lascia 2,3 mm di materiale ai lati
-blk_x   = [12, 68];   blk_h = 5;          // blocchetti (asse viti) con inserto filettato M3 in ottone
+cl_s0 = 4;  cl_s1 = 10;                   // asole: centri a 4..10 mm dalla faccia che spinge (2,3 mm di materiale ai lati)
+blk_h   = 5;                              // blocchetti con inserto filettato M3 in ottone
 m3_hole = 3.4;
 // inserto a caldo M3: foro e profondita' (tipo M3 x 5,7, diametro 4,6 -> foro 4,0;
 // per inserti M3 x 4 diametro 5 usare ins_d = 4.2, ins_l = 4)
@@ -117,14 +120,16 @@ L  = (y1+wall) - (y0-wall);   // lunghezza cerniera
 seg = (L - (hinge_n-1)*hinge_gap) / hinge_n;
 // viti di chiusura sul lato morsetti (orecchie esterne)
 lugs = [y0+6, y1-6];
-lug_x = x1 + wall + 3.6;
+lug_x = x1 + wall + lug_s/2;
+nut_top = Ht - 6;                       // cielo della sede del dado annegato (pausa di stampa qui)
 // colonnine copertura 230 V
 cov_posts = [[x0+2.8, y0+2.8, 6], [x0+2.8, 24, 6], [40, bw0+2.3, 5], [72, bw0+2.3, 5]];
 tray_y0 = y0 - wall + rim_t;  tray_y1 = y1 + wall - rim_t;  tc = (tray_y0 + tray_y1)/2;
 rim_in  = x0 - wall + rim_t;            // faccia interna del bordo lato cerniera
 bb_y1   = tray_y0 + bb_len;            // testa della breadboard verso la barra
 cl_b0   = bb_y1 + bb_tab;               // faccia della barra che spinge (posizione nominale)
-scr_y   = cl_b0 + cl_w/2;               // asse viti M3 della barra
+scr_y   = cl_b0 + cl_s1 - 1;            // asse viti M3: la barra va da 1 mm piu' stretta a 5 mm indietro
+blk_x   = [rim_in + 19, rim_in + 75];   // blocchetti (asse viti) lungo la barra
 cl_x0   = rim_in + 1;  cl_x1 = rim_in + bb_w - 1;   // estensione della barra
 bb_x1   = rim_in + bb_w;               // bordo della breadboard verso il bordo libero del vassoio
 bb_free = 1.7;                          // spazio libero oltre la breadboard: per sfilarla va spostata di 1,2 mm
@@ -171,8 +176,8 @@ module base() {
       for (p = cov_posts) kcyl(p[0], p[1], 0, cov_z, p[2]);
       // orecchie esterne per le viti di chiusura (lato morsetti)
       for (ky = lugs) {
-        kbox(x1+wall-0.5, x1+wall+7.2, ky-4, ky+4, 0, H);
-        kbox(x1+wall+0.3, x1+wall+7.2, ky-4, ky+4, H-1, rim_h+1);   // 0,3 mm dal bordo del vassoio
+        kbox(x1+wall-0.5, x1+wall+lug_s, ky-lug_s/2, ky+lug_s/2, 0, H);
+        kbox(x1+wall+0.3, x1+wall+lug_s, ky-lug_s/2, ky+lug_s/2, H-1, rim_h+1);   // 0,3 mm dal bordo del vassoio
       }
       // cerniera: nocche della base, ciascuna con la sua battuta (fermo a 180 gradi).
       // La battuta c'e' solo sotto le nocche della base: in corrispondenza delle nocche
@@ -190,8 +195,8 @@ module base() {
     for (p = cov_posts) kcyl(p[0], p[1], cov_z-10, 11, m2_tap);
     for (ky = lugs) {
       kcyl(lug_x, ky, Ht-14, 15, m2_hole);
-      translate([lug_x, -ky, Ht-7]) { rotate([0,0,30]) cylinder(h=nut_h, d=nut_af/cos(30), $fn=6);
-                                      translate([0, -nut_af/2, 0]) cube([6, nut_af, nut_h]); }
+      // sede chiusa del dado M2: si mette in pausa la stampa a nut_top e si inserisce il dado
+      translate([lug_x, -ky, nut_top-nut_e_h]) rotate([0,0,30]) cylinder(h=nut_e_h, d=nut_e_af/cos(30), $fn=6);
     }
     // parete vano abbassata nel tratto rete: ci appoggia la copertura 230 V
     kbox(x0, part_kx, bw1-0.01, bw0+0.01, cov_z, H);
@@ -245,7 +250,7 @@ module lid() {
         kbox(x0-wall+rim_t, x1+wall-rim_t, tray_y0, tray_y1, H-1, rim_h+1);
       }
       // orecchie sopra le viti di chiusura
-      for (ky = lugs) kbox(x1+wall-0.5, x1+wall+7.2, ky-4, ky+4, Ht, lid_t);
+      for (ky = lugs) kbox(x1+wall-0.5, x1+wall+lug_s, ky-lug_s/2, ky+lug_s/2, Ht, lid_t);
       // labbri di centraggio sui lati corti
       difference() {
         union() {
@@ -259,11 +264,11 @@ module lid() {
       kbox(rim_in-0.5, rim_in+rim_lip, tray_y0, tray_y1, H, hz(bb_lip)-H);
       kbox(rim_in, x1+wall-rim_t, tray_y0-0.5, tray_y0+rim_lip, H, hz(bb_lip)-H);
       // guida per riporre le gambe: due sponde con dentino, fermo a un capo, dentino d'arresto all'altro
-      kbox(st_x0, st_x0+1, st_y0-1.5, st_y1, hz(leg_t+1.4), leg_t+1.4+0.5);
-      kbox(st_x0+1-0.01, st_x0+1.6, st_y0-1.5, st_y1, hz(leg_t+1.4), 1.0);
+      kbox(ch_x0-1, ch_x0, st_y0-1.5, st_y1, hz(leg_t+1.4), leg_t+1.4+0.5);
+      kbox(ch_x0-0.01, ch_x0+0.6, st_y0-1.5, st_y1, hz(leg_t+1.4), 1.0);
       kbox(x1+wall-rim_t-0.6, x1+wall-rim_t+0.5, st_y0-1.5, st_y1, hz(leg_t+1.4), 1.0);
-      kbox(st_x0, x1+wall-rim_t+0.5, st_y0-1.5, st_y0, hz(leg_t+1.4), leg_t+1.4+0.5);
-      kbox(st_x0+1, x1+wall-rim_t, st_y1-1.2, st_y1-0.6, hz(0.3), 0.8);
+      kbox(ch_x0-1, x1+wall-rim_t+0.5, st_y0-1.5, st_y0, hz(leg_t+1.4), leg_t+1.4+0.5);
+      kbox(ch_x0, x1+wall-rim_t, st_y1-1.2, st_y1-0.6, hz(0.3), 0.8);
       // rinforzi sotto le asole delle gambe (nella striscia libera oltre la breadboard)
       for (ky = leg_ky) kbox(st_x0, x1+wall-rim_t+0.5, ky-5, ky+5, Ht-2, 2.5);
       // blocchetti per le viti della barra (oltre la testa della breadboard)
@@ -329,8 +334,8 @@ module clamp(b0 = cl_b0) {
       kbox(cl_x0, cl_x1, b0, b0+cl_w, hz(cl_h1), cl_h1-cl_h0);              // corpo, appoggia sui blocchetti
       kbox(cl_x0, cl_x1, b0-cl_lip, b0+0.5, hz(cl_h1), cl_h1-bb_lip);       // dentino sopra la testa
     }
-    // asole: la barra si sposta di +-cl_trav lungo il vassoio
-    for (kx = blk_x) hull() for (dy = [-cl_trav, cl_trav]) kcyl(kx, scr_y+dy, hz(cl_h1)-1, cl_h1-cl_h0+2, m3_hole);
+    // asole: con le viti allentate la barra arretra di 5 mm e libera la testa della breadboard
+    for (kx = blk_x) hull() for (dy = [cl_s0, cl_s1]) kcyl(kx, b0+dy, hz(cl_h1)-1, cl_h1-cl_h0+2, m3_hole);
     // smusso d'invito sotto il dentino
     translate([cl_x0-1, -(b0-cl_lip), hz(bb_lip)]) rotate([0,90,0]) linear_extrude(cl_x1-cl_x0+2)
       polygon([[-0.01,0],[0.8,0],[-0.01,-(cl_lip-0.01)]]);
@@ -358,12 +363,13 @@ module knob() {
 // Quando non servono le gambe si infilano, coricate, in una guida nella striscia libera del vassoio
 // (tra breadboard e bordo libero): restano nel coperchio anche a scatola chiusa.
 // Coordinate del coperchio chiuso: a coperchio aperto il tavolo corrisponde a z = 2*H.
-leg_w   = 5.5; leg_t = 5;                    // sezione gamba (lungo kx e lungo ky)
+leg_w   = 8;   leg_t = 5;                    // sezione gamba (lungo kx e lungo ky)
 leg_h   = 2*H - (Ht + lid_t);                // dal tavolo al piano del coperchio aperto
                                              // (se metti i piedini in gomma, aggiungi qui il loro spessore)
-tng_w   = 3.5; tng_t = 3;   tng_h = 2.4;     // lingua
+tng_w   = 5;   tng_t = 3;   tng_h = 2.4;     // lingua
 pk_clr  = 0.2;                               // gioco dell'asola
-leg_kx  = (x1+wall-rim_t + st_x0)/2;         // al centro della striscia libera oltre la breadboard
+leg_kx  = x1+wall-rim_t - leg_w/2 - 2;       // vicino al bordo libero, nella striscia oltre la breadboard
+ch_x0   = x1+wall-rim_t - leg_w - 0.8;       // sponda interna della guida gambe
 leg_ky  = [-20, 85];
 st_y0   = -8;  st_y1 = st_y0 + 2*(leg_h+tng_h) + 1.5;   // guida: fermo a st_y0, ingresso a st_y1
 module leg_at(ky) {                          // anteprima, in coordinate del coperchio chiuso

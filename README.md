@@ -74,8 +74,11 @@ da `pcb/generatori/`.
   su una battuta e diventa il piano per una **breadboard doppia 165 × 90 mm**;
 - la breadboard entra sotto due dentini (lato cerniera e lato corto verso la batteria) e viene spinta e trattenuta
   da una **barra di serraggio** sul lato corto opposto, con inserti a caldo M3 (5,7 × Ø4,6) e due pomelli
-  per viti **M3 × 20 a testa esagonale** (vedi `v2_vassoio_doppia.png`);
+  per viti **M3 × 20 a testa esagonale**; allentando i pomelli la barra arretra di 5 mm e la breadboard si sfila
+  senza smontarla;
 - **copertura fissa della zona 230 V**, che resta montata anche con il coperchio aperto;
+- chiusura con due viti M2 su **dadi annegati** nelle colonnine: metti in pausa la stampa della base a 43 mm
+  (cielo delle sedi), inserisci i dadi e riprendi;
 - due **gambe** sotto il bordo libero del vassoio aperto, dal tavolo al piano del coperchio, con la lingua
   infilata in un'asola: con la breadboard montata la scatola non si ribalta. Quando non servono si infilano
   coricate in una guida nel vassoio e restano nel coperchio anche a scatola chiusa;
