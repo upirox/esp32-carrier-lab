@@ -80,7 +80,8 @@ bb_tab  = 1.5;     // eventuali linguette sulla testa verso la barra
 bb_lip  = 9.3;     // altezza dal fondo del vassoio dei dentini di ritenuta (breadboard 8,5-9 mm; +0,2 dopo la prova)
 rim_lip = 1.2;     // dentini sul bordo lato cerniera e sul bordo corto lato batteria
 cl_lip  = 3;       // dentino della barra (copre le linguette e 1,5 mm di breadboard)
-cl_w    = 12;  cl_h0 = 5;  cl_h1 = 11;   // barra: larghezza, quota sotto/sopra dal fondo
+cl_w    = 14;  cl_h0 = 5;  cl_h1 = 11;   // barra: corpo 14 + dentino 3 = 17 mm; quota sotto/sopra dal fondo
+cl_trav = 3;                              // corsa delle asole (+-), lascia 2,3 mm di materiale ai lati
 blk_x   = [12, 68];   blk_h = 5;          // blocchetti (asse viti) con inserto filettato M3 in ottone
 m3_hole = 3.4;
 // inserto a caldo M3: foro e profondita' (tipo M3 x 5,7, diametro 4,6 -> foro 4,0;
@@ -316,8 +317,8 @@ module clamp(b0 = cl_b0) {
       kbox(cl_x0, cl_x1, b0, b0+cl_w, hz(cl_h1), cl_h1-cl_h0);              // corpo, appoggia sui blocchetti
       kbox(cl_x0, cl_x1, b0-cl_lip, b0+0.5, hz(cl_h1), cl_h1-bb_lip);       // dentino sopra la testa
     }
-    // asole: la barra si sposta di +-4 mm lungo il vassoio
-    for (kx = blk_x) hull() for (dy = [-4, 4]) kcyl(kx, scr_y+dy, hz(cl_h1)-1, cl_h1-cl_h0+2, m3_hole);
+    // asole: la barra si sposta di +-cl_trav lungo il vassoio
+    for (kx = blk_x) hull() for (dy = [-cl_trav, cl_trav]) kcyl(kx, scr_y+dy, hz(cl_h1)-1, cl_h1-cl_h0+2, m3_hole);
     // smusso d'invito sotto il dentino
     translate([cl_x0-1, -(b0-cl_lip), hz(bb_lip)]) rotate([0,90,0]) linear_extrude(cl_x1-cl_x0+2)
       polygon([[-0.01,0],[0.8,0],[-0.01,-(cl_lip-0.01)]]);
