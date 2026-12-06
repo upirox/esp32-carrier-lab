@@ -6,10 +6,11 @@
 //  X KiCad punta verso il basso e Y KiCad verso sinistra.
 //  Parti: "base", "lid" (coperchio-vassoio), "cover" (copertura fissa 230 V),
 //         "clamp" (barra di serraggio breadboard), "knob" (pomello, stampane 2),
+//         "foot" (piede a clip per il coperchio aperto, stampane 2),
 //         "all" (chiusa), "open" (coperchio aperto con breadboard)
 //  Esporta ogni parte: imposta part, F6, File > Export > STL.
 // =====================================================================
-part = "all";           // "base" | "lid" | "cover" | "clamp" | "knob" | "all" | "open"
+part = "all";           // "base" | "lid" | "cover" | "clamp" | "knob" | "foot" | "all" | "open"
 $fn = 48;
 
 // ---------- PCB ----------
@@ -76,7 +77,7 @@ hinge_gap = 0.4;
 bb_w    = 90;      // larghezza breadboard
 bb_len  = 165;     // lunghezza breadboard
 bb_tab  = 1.5;     // eventuali linguette sulla testa verso la barra
-bb_lip  = 9.1;     // altezza dal fondo del vassoio del dentino di ritenuta (breadboard 8,5-9 mm)
+bb_lip  = 9.3;     // altezza dal fondo del vassoio dei dentini di ritenuta (breadboard 8,5-9 mm; +0,2 dopo la prova)
 rim_lip = 1.2;     // dentini sul bordo lato cerniera e sul bordo corto lato batteria
 cl_lip  = 3;       // dentino della barra (copre le linguette e 1,5 mm di breadboard)
 cl_w    = 12;  cl_h0 = 5;  cl_h1 = 11;   // barra: larghezza, quota sotto/sopra dal fondo
@@ -325,6 +326,23 @@ module knob() {
   }
 }
 
+// =================== PIEDE A CLIP PER IL COPERCHIO APERTO ===================
+// Con il coperchio aperto e la breadboard, il peso sbilancia la scatola: due piedi si agganciano
+// al bordo libero del vassoio (dita dentro il vassoio, gamba lungo la faccia esterna) e scendono
+// fino al tavolo. Profilo in coordinate del coperchio chiuso (x = kx, y = z): il tavolo, a coperchio
+// aperto, corrisponde a z = 2*H.
+foot_w  = 16;                       // larghezza del piede
+foot_ky = [-20, 85];                // posizione lungo il bordo (lontano da orecchie, barra e blocchetti)
+foot_clr = 0.2;
+module foot2d() {
+  ri = x1 + wall - rim_t;  ro = x1 + wall;           // facce interna ed esterna del bordo libero
+  translate([ri-foot_clr-2, H])            square([2, 8]);                         // dito nel vassoio
+  translate([ri-foot_clr-2, H-2])          square([ro+foot_clr+2 - (ri-foot_clr-2), 2.01]); // ponte sul bordo
+  translate([ro+foot_clr, H-2])            square([2, 2*H - (H-2)]);               // gamba fino al tavolo
+  translate([ro+foot_clr, 2*H-3])          square([8.4, 3]);                       // pattino
+}
+module foot_at(ky0) translate([0, -ky0, 0]) rotate([90,0,0]) linear_extrude(foot_w) foot2d();
+
 // =================== ingombri (solo anteprima) ===================
 module ghost() {
   color("green", 0.5) translate([0,-pcb_h,pcb_z]) cube([pcb_w, pcb_h, pcb_t]);
@@ -346,11 +364,13 @@ if (part == "lid")   rotate([180,0,0]) translate([0,0,-(Ht+lid_t)]) lid();
 if (part == "cover") rotate([180,0,0]) translate([0,0,-(cov_z+cov_t)]) cover();
 if (part == "clamp") translate([0,0,-hz(cl_h1)]) clamp();      // stampata con il dentino sul piatto
 if (part == "knob")  knob();
+if (part == "foot")  linear_extrude(foot_w) translate([-(x1+wall), -H]) foot2d();   // profilo sul piatto
 // vista d'insieme: parti sollevate di 0,2 mm (a contatto CGAL segnala "not 2-manifold")
 if (part == "all")  { base(); %ghost(); color("orange",0.7) translate([0,0,0.2]) cover();
                       color("silver",0.5) translate([0,0,0.2]) lid(); }
 if (part == "open") { base(); %ghost(); color("orange",0.7) cover(); color("silver",0.6) opened() lid();
                       color("gold",0.8) opened() clamp();
+                      for (ky = foot_ky) color("green",0.8) opened() foot_at(ky);
                       for (kx = blk_x) color("gold") opened() translate([kx, -scr_y, hz(cl_h1)]) rotate([180,0,0]) knob();
                       // breadboard doppia 165 x 90: contro il bordo lato cerniera e il bordo corto lato batteria
                       %color("white",0.6) opened() kbox(rim_in, rim_in+bb_w, tray_y0, bb_y1, hz(8.5), 8.5); }
