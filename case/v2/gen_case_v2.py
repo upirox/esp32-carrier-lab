@@ -127,6 +127,8 @@ cl_b0   = bb_y1 + bb_tab;               // faccia della barra che spinge (posizi
 scr_y   = cl_b0 + cl_w/2;               // asse viti M3 della barra
 cl_x0   = rim_in + 1;  cl_x1 = rim_in + bb_w - 1;   // estensione della barra
 bb_x1   = rim_in + bb_w;               // bordo della breadboard verso il bordo libero del vassoio
+bb_free = 1.7;                          // spazio libero oltre la breadboard: per sfilarla va spostata di 1,2 mm
+st_x0   = bb_x1 + bb_free;              // inizio della striscia occupata (guida gambe, rinforzi asole)
 cell_z  = floor_t + 1 + cell_d/2;       // asse celle
 cells_y = [(y0+bw1)/2 - 10.5, (y0+bw1)/2 + 10.5];
 // quota "h" sopra il fondo del vassoio aperto  ->  z a coperchio chiuso
@@ -257,13 +259,13 @@ module lid() {
       kbox(rim_in-0.5, rim_in+rim_lip, tray_y0, tray_y1, H, hz(bb_lip)-H);
       kbox(rim_in, x1+wall-rim_t, tray_y0-0.5, tray_y0+rim_lip, H, hz(bb_lip)-H);
       // guida per riporre le gambe: due sponde con dentino, fermo a un capo, dentino d'arresto all'altro
-      kbox(bb_x1+0.3, bb_x1+1.3, st_y0-1.5, st_y1, hz(leg_t+1.4), leg_t+1.4+0.5);
-      kbox(bb_x1+1.3-0.01, bb_x1+1.9, st_y0-1.5, st_y1, hz(leg_t+1.4), 1.0);
+      kbox(st_x0, st_x0+1, st_y0-1.5, st_y1, hz(leg_t+1.4), leg_t+1.4+0.5);
+      kbox(st_x0+1-0.01, st_x0+1.6, st_y0-1.5, st_y1, hz(leg_t+1.4), 1.0);
       kbox(x1+wall-rim_t-0.6, x1+wall-rim_t+0.5, st_y0-1.5, st_y1, hz(leg_t+1.4), 1.0);
-      kbox(bb_x1+0.3, x1+wall-rim_t+0.5, st_y0-1.5, st_y0, hz(leg_t+1.4), leg_t+1.4+0.5);
-      kbox(bb_x1+1.3, x1+wall-rim_t, st_y1-1.2, st_y1-0.6, hz(0.3), 0.8);
+      kbox(st_x0, x1+wall-rim_t+0.5, st_y0-1.5, st_y0, hz(leg_t+1.4), leg_t+1.4+0.5);
+      kbox(st_x0+1, x1+wall-rim_t, st_y1-1.2, st_y1-0.6, hz(0.3), 0.8);
       // rinforzi sotto le asole delle gambe (nella striscia libera oltre la breadboard)
-      for (ky = leg_ky) kbox(bb_x1+0.5, x1+wall-rim_t+0.5, ky-5, ky+5, Ht-2, 2.5);
+      for (ky = leg_ky) kbox(st_x0, x1+wall-rim_t+0.5, ky-5, ky+5, Ht-2, 2.5);
       // blocchetti per le viti della barra (oltre la testa della breadboard)
       for (kx = blk_x) kbox(kx-7, kx+7, cl_b0+0.5, tray_y1+0.5, hz(blk_h), blk_h+0.5);
       // nocche del coperchio
@@ -356,12 +358,12 @@ module knob() {
 // Quando non servono le gambe si infilano, coricate, in una guida nella striscia libera del vassoio
 // (tra breadboard e bordo libero): restano nel coperchio anche a scatola chiusa.
 // Coordinate del coperchio chiuso: a coperchio aperto il tavolo corrisponde a z = 2*H.
-leg_w   = 7;   leg_t = 5;                    // sezione gamba (lungo kx e lungo ky)
+leg_w   = 5.5; leg_t = 5;                    // sezione gamba (lungo kx e lungo ky)
 leg_h   = 2*H - (Ht + lid_t);                // dal tavolo al piano del coperchio aperto
                                              // (se metti i piedini in gomma, aggiungi qui il loro spessore)
-tng_w   = 5;   tng_t = 3;   tng_h = 2.4;     // lingua
+tng_w   = 3.5; tng_t = 3;   tng_h = 2.4;     // lingua
 pk_clr  = 0.2;                               // gioco dell'asola
-leg_kx  = (x1+wall-rim_t + bb_x1)/2;         // al centro della striscia tra breadboard e bordo libero
+leg_kx  = (x1+wall-rim_t + st_x0)/2;         // al centro della striscia libera oltre la breadboard
 leg_ky  = [-20, 85];
 st_y0   = -8;  st_y1 = st_y0 + 2*(leg_h+tng_h) + 1.5;   // guida: fermo a st_y0, ingresso a st_y1
 module leg_at(ky) {                          // anteprima, in coordinate del coperchio chiuso
