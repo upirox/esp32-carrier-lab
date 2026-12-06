@@ -247,10 +247,18 @@ module lid() {
       for (kx = blk_x) kbox(kx-7, kx+7, cl_b0+0.5, tray_y1+0.5, hz(blk_h), blk_h+0.5);
       // nocche del coperchio
       // nocche del coperchio a goccia: il raccordo a 45 gradi verso il bordo le rende
-      // stampabili senza supporti (coperchio stampato con il piano sul piatto)
-      for (i = [1:2:hinge_n-1]) hext(y0-wall + i*(seg+hinge_gap), seg) hull() {
+      // stampabili senza supporti (coperchio stampato con il piano sul piatto).
+      // Il raccordo e' tagliato all'altezza della battuta (rz = 0): sotto resta solo
+      // il cilindro della nocca, cosi' il coperchio appoggia sulle pareti della base.
+      for (i = [1:2:hinge_n-1]) hext(y0-wall + i*(seg+hinge_gap), seg) {
         circle(r=hinge_r);
-        translate([hinge_off, 0]) square([rim_t, hinge_off + hinge_r*sqrt(2)]);
+        intersection() {
+          hull() {
+            circle(r=hinge_r);
+            translate([hinge_off, 0]) square([rim_t, hinge_off + hinge_r*sqrt(2)]);
+          }
+          translate([-hinge_r-1, 0]) square([hinge_r+1+hinge_off+rim_t+1, hinge_off+hinge_r*sqrt(2)+1]);
+        }
       }
     }
     hext(y0-wall-1, L+2) circle(d=pin_d);
