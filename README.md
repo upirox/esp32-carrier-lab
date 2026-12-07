@@ -78,9 +78,9 @@ da `pcb/generatori/`.
   senza smontarla;
 - **copertura fissa della zona 230 V**, che resta montata anche con il coperchio aperto;
 - chiusura con due viti M2 × 10 su **inserti filettati M2 in ottone**, montati a caldo in cima alle colonnine;
-- due **gambe** sotto il bordo libero del vassoio aperto, dal tavolo al piano del coperchio, con la lingua
-  infilata in un'asola: con la breadboard montata la scatola non si ribalta. Quando non servono si infilano
-  coricate in una guida nel vassoio e restano nel coperchio anche a scatola chiusa;
+- due **gambe ribaltabili** imperniate (vite M3 su inserto a caldo) sulla faccia esterna del bordo libero del
+  coperchio: a scatola chiusa stanno coricate lungo il bordo, a coperchio aperto si girano di 90° fino al tavolo
+  contro un fermo, così con la breadboard montata la scatola non si ribalta;
 - cavo batteria → PowerBoost sotto la PCB, lontano dalla zona di rete (vedi `v2_fili_batteria.png`).
 
 ![Scatola v2](case/v2/v2_schema.png)
