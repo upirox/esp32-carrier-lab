@@ -73,7 +73,7 @@ da `pcb/generatori/`.
 - **coperchio-vassoio a cerniera** sul lato dell'antenna (perno in filamento da 1,75 mm): aperto a 180° appoggia
   su una battuta e diventa il piano per una **breadboard doppia 165 × 90 mm**;
 - la breadboard entra sotto due dentini (lato cerniera e lato corto verso la batteria) e viene spinta e trattenuta
-  da una **barra di serraggio** sul lato corto opposto, con inserti a caldo M3 (5,7 × Ø4,6) e due pomelli
+  da una **barra di serraggio** sul lato corto opposto, con inserti a caldo M3 (6 × Ø5) e due pomelli
   per viti **M3 × 20 a testa esagonale**; allentando i pomelli la barra arretra di 5 mm e la breadboard si sfila
   senza smontarla;
 - **copertura fissa della zona 230 V**, che resta montata anche con il coperchio aperto;

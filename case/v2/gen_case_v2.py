@@ -98,9 +98,9 @@ cl_w    = 14;  cl_h0 = 5;  cl_h1 = 11;   // barra: corpo 14 + dentino 3 = 17 mm;
 cl_s0 = 4;  cl_s1 = 10;                   // asole: centri a 4..10 mm dalla faccia che spinge (2,3 mm di materiale ai lati)
 blk_h   = 5;                              // blocchetti con inserto filettato M3 in ottone
 m3_hole = 3.4;
-// inserto a caldo M3: foro e profondita' (tipo M3 x 5,7, diametro 4,6 -> foro 4,0;
-// per inserti M3 x 4 diametro 5 usare ins_d = 4.2, ins_l = 4)
-ins_d = 4.0;  ins_l = 5.7;
+// inserto a caldo M3: foro e profondita' (tipo M3 x 6, diametro esterno 5 -> foro 4,2;
+// per inserti M3 x 5,7 diametro 4,6 usare ins_d = 4.0, ins_l = 5.7)
+ins_d = 4.2;  ins_l = 6;
 hex_af = 5.7;   // sede della testa esagonale M3 (chiave 5,5 + gioco)
 
 // ---------- copertura fissa zona 230 V ----------
@@ -292,7 +292,7 @@ module lid() {
     // fori per gli inserti M3 dei perni delle gambe, dalla faccia esterna del bordo libero
     for (ky = lg_ky) translate([x1+wall+1, -ky, lg_zp]) rotate([0,-90,0]) cylinder(h=ins_l+2, d=ins_d);
     // blocchetti barra: foro cieco per l'inserto a caldo (scende nel piano, che resta chiuso sotto)
-    for (kx = blk_x) kcyl(kx, scr_y, hz(blk_h)-1, ins_l+2, ins_d);
+    for (kx = blk_x) kcyl(kx, scr_y, hz(blk_h)-1, ins_l+1.5, ins_d);
     // feritoie sopra l'alimentatore
     for (x = [42:4:74]) kbox(x, x+1.6, 6, 24, Ht-1, lid_t+2);
     // incisioni
