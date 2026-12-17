@@ -37,6 +37,17 @@ e scatole stampabili in 3D (OpenSCAD).
 - **SW1**: interruttore a levetta sui 5 V verso la DevKit; D1 permette di tenere collegati insieme USB e rete.
 - Logo *oxid* in serigrafia.
 
+### Note dal primo montaggio (per la prossima revisione)
+
+- **Morsetti GPIO e PowerBoost**: la fila di morsetti a vite della DevKit dal lato del PowerBoost è troppo vicina
+  al suo pettine, e con l'UPS montato è scomoda da usare. Sulle schede con UPS si usano di fatto i dupont;
+  per i progetti che usano i morsetti conviene una carrier senza UPS (JP1 chiuso).
+  Nella prossima revisione: allontanare U2 dai morsetti, oppure spostarlo sull'altro lato.
+- **Spegnimento della batteria**: il PowerBoost si accende appena vede la batteria e non c'è un interruttore.
+  Per spegnerlo basta collegare **EN a GND** sul morsetto J5 (posizione 7 → posizione 4) con un ponticello o un
+  microswitch; conviene farlo prima di innestare il PowerBoost o collegare la batteria, così non lo si inserisce
+  sotto tensione. Nella prossima revisione: impronta per un interruttore EN–GND sulla scheda.
+
 ### Riprodurre o modificare
 
 Apri `pcb/kicad/esp32c6-lab-carrier.kicad_pro` con **KiCad 10** (il PCB sbrogliato è salvato in quel formato).
