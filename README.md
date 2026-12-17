@@ -111,10 +111,10 @@ Variante della v2 per le carrier senza PowerBoost (JP1 chiuso), con le stesse di
 - parti: `base`, `lid`, `cover`, `leg` (×2), `oled_test` (prova del display) (anteprime: `all`, `open`);
 - **niente culle 18650**: al loro posto un vano libero, aperto verso la PCB oltre la copertura 230 V;
   la presa C8 resta sulla parete destra, chiusa nel suo vanetto sotto la copertura;
-- **display OLED SSD1306 0,96" (128 × 64)** sulla parete frontale (lato SW1), nel vano libero: la parete è
-  assottigliata con una tasca da 0,8 mm per la scheda, il vetro passa in una finestra e arriva circa a filo con la
-  faccia esterna, i pin dell'header entrano in una scanalatura; quattro pioli Ø1,8 nei fori Ø2. Cavi con dupont
-  volanti. Le misure del modulo sono parametri in cima al file: controllale con `part = "oled_test"`;
+- **display OLED SSD1306 0,96" (128 × 64, SPI)** sulla parete frontale (lato SW1), nel vano libero, con lo stesso
+  montaggio della placca di [esp32-nuki-fingerprint](https://github.com/upirox/esp32-nuki-fingerprint): finestra
+  23 × 12,5 svasata verso l'esterno e quattro colonnine Ø4 alte 1,7 mm (il vetro) con piolo Ø1,7 nei fori della
+  scheda (interasse 22 × 21,6, misurato sul modulo). Cavi con dupont volanti. Prova: `part = "oled_test"`;
 - **niente pretranciati tondi** sul lato sinistro (resta la feritoia dei morsetti J9);
 - **coperchio senza fissaggio della breadboard**: niente dentini, barra e pomelli; la breadboard 165 × 90 si incolla
   sul fondo del vassoio con il suo adesivo;

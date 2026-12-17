@@ -9,7 +9,7 @@
 //  X KiCad punta verso il basso e Y KiCad verso sinistra.
 //  Parti: "base", "lid" (coperchio-vassoio), "cover" (copertura fissa 230 V),
 //         "leg" (gamba ribaltabile del coperchio, stampane 2),
-//         "oled_test" (tratto di parete con tasca, finestra e pioli del display, per provare il modulo),
+//         "oled_test" (tratto di parete con finestra e colonnine del display, per provare il modulo),
 //         "all" (chiusa), "open" (coperchio aperto con breadboard)
 //  Esporta ogni parte: imposta part, F6, File > Export > STL.
 // =====================================================================
@@ -51,24 +51,19 @@ part_kx = 13;      // parete divisoria vano presa / vano libero
 sep_x1  = 84;      // fine della parete di separazione 230 V (copertura fino a 80)
 // interruttore SW1
 sw_axis_h = 7;  sw_ky = 71.3;  sw_d = 7;
-// display OLED SSD1306 0,96" 128 x 64 sulla parete frontale (lato SW1), nel vano libero.
-// La parete e' assottigliata: la scheda entra in una tasca sulla faccia interna e appoggia sul fondo
-// della tasca; il vetro passa nella finestra e arriva circa a filo con la faccia esterna.
-// I pin dell'header, che sporgono dalla faccia anteriore della scheda, entrano in una scanalatura.
-// Modulo tipico 27,3 x 27,8 mm, fori Ø2 a 2 mm dai bordi, vetro 26,7 x 19,3 x 1,4 mm.
-// Misure diverse tra produttori: controlla il tuo modulo e la stampa di prova (part = "oled_test").
-oled_w  = 27.3;  oled_h = 27.8;          // scheda: larghezza (lungo la parete) e altezza
-oled_hx = 23.3;  oled_hz = 23.8;         // interasse dei fori
-oled_pcb = 1.2;                          // spessore della scheda
-oled_clr = 0.3;                          // gioco per lato nella tasca e nella finestra
-oled_skin = 1.6;                         // parete rimasta davanti alla scheda = vetro + biadesivo (a filo)
-oled_glass = [26.7, 19.3];               // vetro: larghezza e altezza
-oled_glass_dz = 0;                       // centro del vetro rispetto al centro della scheda (+ = verso i pin)
-oled_pins = [11.5, 3.2];                 // scanalatura dei pin: 4 pin passo 2,54 + margine, altezza
-oled_pins_top = 1.5;                     // asse dei pin dal bordo superiore della scheda
-oled_pins_d = 1.0;                       // profondita' della scanalatura oltre il fondo della tasca
-peg_d   = 1.8;                           // pioli nei fori Ø2
-oled_z  = 19;                            // centro in altezza (scheda da z 5 a z 33, pin in alto)
+// display OLED SSD1306 0,96" 128 x 64 (SPI, 7 pin) sulla parete frontale (lato SW1), nel vano libero.
+// Stesso montaggio della placca del lettore d'impronte (esp32-nuki-fingerprint, misure prese sul
+// modulo vero): finestra svasata verso l'esterno, quattro colonnine alte quanto il vetro con un piolo
+// che entra nei fori della scheda (fissalo con il saldatore o una goccia di colla). Pin in alto.
+oled_w  = 25.2;  oled_h = 26;            // scheda: larghezza (lungo la parete) e altezza
+oled_win = [23, 12.5];                   // finestra sulla faccia interna (area attiva ~21,7 x 10,9)
+oled_win_bev = 1;                        // svasatura: sulla faccia esterna la finestra e' 1 mm piu' larga per lato
+oled_win_dz = 1.5;                       // centro finestra rispetto al centro scheda (+ = verso i pin)
+oled_pin_dy = 0.3;                       // scheda spostata di 0,3 mm a destra della finestra, vista da fuori
+oled_glass_t = 1.7;                      // spessore del vetro = altezza delle colonnine
+oled_hx = 22;  oled_hz = 21.6;           // interasse dei fori (misurato sulla scheda)
+peg_d   = 1.7;  peg_h = 3.5;  oled_post_d = 4;
+oled_z  = 19;                            // centro della scheda in altezza (da z 6 a z 32, pin in alto)
 
 // ---------- coperchio-vassoio ----------
 lid_t  = 3;        // piano del coperchio
@@ -110,8 +105,8 @@ tray_y0 = y0 - wall + rim_t;  tray_y1 = y1 + wall - rim_t;  tc = (tray_y0 + tray
 rim_in  = x0 - wall + rim_t;            // faccia interna del bordo lato cerniera
 // vassoio libero: breadboard 165 x 90 incollata con il suo adesivo
 // display OLED: centro lungo la parete frontale, nel vano libero, 0,5 mm dalla colonnina di chiusura
-oled_xf = x1 + wall - oled_skin;         // fondo della tasca = faccia anteriore della scheda
-oled_ky = (y0 + bw1) / 2 + 2;            // centro lungo la parete: vano libero, 0,5 mm dalla colonnina di chiusura
+oled_ky = (y0 + bw1) / 2 + 2;            // centro della finestra lungo la parete, nel vano libero
+oled_bky = oled_ky - oled_pin_dy;        // centro della scheda (a destra vista da fuori = verso ky minori)
 function hz(h) = Ht - h;
 
 module kbox(xa_, xb, ya, yb, z0, h) translate([xa_, -yb, z0]) cube([xb-xa_, yb-ya, h]);
@@ -174,13 +169,13 @@ module base() {
       translate([inlet_kx, -(y0+inlet_pad)-0.01, inlet_z+dz]) rotate([-90,0,0]) rotate([0,0,30])
         cylinder(h=nut_h, d=nut_af/cos(30), $fn=6);
     }
-    // display OLED: tasca per la scheda, finestra per il vetro, scanalatura per i pin
-    kbox(x1-1, oled_xf, oled_ky-oled_w/2-oled_clr, oled_ky+oled_w/2+oled_clr,
-         oled_z-oled_h/2-oled_clr, oled_h+2*oled_clr);
-    kbox(oled_xf-0.01, x1+wall+1, oled_ky-oled_glass[0]/2-oled_clr, oled_ky+oled_glass[0]/2+oled_clr,
-         oled_z+oled_glass_dz-oled_glass[1]/2-oled_clr, oled_glass[1]+2*oled_clr);
-    kbox(oled_xf-0.01, oled_xf+oled_pins_d, oled_ky-oled_pins[0]/2, oled_ky+oled_pins[0]/2,
-         oled_z+oled_h/2-oled_pins_top-oled_pins[1]/2, oled_pins[1]);
+    // display OLED: finestra svasata verso l'esterno
+    hull() {
+      kbox(x1-0.5, x1+0.01, oled_ky-oled_win[0]/2, oled_ky+oled_win[0]/2,
+           oled_z+oled_win_dz-oled_win[1]/2, oled_win[1]);
+      kbox(x1+wall-0.01, x1+wall+0.5, oled_ky-oled_win[0]/2-oled_win_bev, oled_ky+oled_win[0]/2+oled_win_bev,
+           oled_z+oled_win_dz-oled_win[1]/2-oled_win_bev, oled_win[1]+2*oled_win_bev);
+    }
     // lato morsetti: interruttore, morsetti J5 e J3
     hull() for (dz = [-1.5, 1.5]) wallhole_x(x1, sw_ky, top_z+sw_axis_h+dz, sw_d);
     kbox(x1-1, x1+wall+1, 39.5, 64,  top_z+1, 8);
@@ -191,10 +186,12 @@ module base() {
     for (x = [x0-wall+9, x1+wall-9]) for (y = [y0-wall+9, y1+wall-9]) kcyl(x, y, -1, 1.8, 10.5);
     for (y = [55, 95]) keyhole(46, y);
   }
-  // pioli del display: partono dal fondo della tasca (aggiunti dopo i tagli)
+  // display OLED: colonnine (alte quanto il vetro) con il piolo per i fori della scheda
   for (dy = [-oled_hx/2, oled_hx/2]) for (dz = [-oled_hz/2, oled_hz/2])
-    translate([oled_xf+0.01, -(oled_ky+dy), oled_z+dz]) rotate([0,-90,0])
-      cylinder(h=oled_xf-x1+oled_pcb+1.5, d=peg_d, $fn=16);
+    translate([x1+0.01, -(oled_bky+dy), oled_z+dz]) rotate([0,-90,0]) {
+      cylinder(h=oled_glass_t+0.01, d=oled_post_d);
+      cylinder(h=oled_glass_t+peg_h, d=peg_d, $fn=16);
+    }
   }
 }
 module c8_cutout() square([inlet_body[0]+inlet_clr, inlet_body[1]+inlet_clr], center=true);
@@ -306,7 +303,7 @@ module ghost() {
   color("gray", 0.6)  kbox(33.4, 79.1, 2, 27.7, top_z, 21.5);        // IRM-10
   color("blue", 0.5)  kbox(1.5, 53.3, 81.3, 106.7, top_z+8.5, 1.6);   // DevKit C6
   color("blue", 0.3)  kbox(-6.4, 1.5, 83.2, 104.8, top_z+8.5, 3);     // antenna
-  color("navy", 0.6)  kbox(oled_xf-oled_pcb, oled_xf, oled_ky-oled_w/2, oled_ky+oled_w/2,
+  color("navy", 0.6)  kbox(x1-oled_glass_t-1.2, x1-oled_glass_t, oled_bky-oled_w/2, oled_bky+oled_w/2,
                            oled_z-oled_h/2, oled_h);                    // OLED
   color("black",0.6)  kbox(inlet_kx-inlet_flange[0]/2, inlet_kx+inlet_flange[0]/2, y0-wall-3, y0-wall,
                            inlet_z-inlet_flange[1]/2, inlet_flange[1]);
