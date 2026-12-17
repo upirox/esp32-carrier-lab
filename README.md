@@ -101,9 +101,12 @@ alla stessa tensione prima di inserirle.
 
 **v3 (senza UPS)** — [`case/v3/esp32c6-lab-carrier-case-v3.scad`](case/v3/esp32c6-lab-carrier-case-v3.scad)
 Variante della v2 per le carrier senza PowerBoost (JP1 chiuso), con le stesse dimensioni esterne:
-- parti: `base`, `lid`, `cover`, `leg` (×2) (anteprime: `all`, `open`);
+- parti: `base`, `lid`, `cover`, `leg` (×2), `oled_test` (prova del display) (anteprime: `all`, `open`);
 - **niente culle 18650**: al loro posto un vano libero, aperto verso la PCB oltre la copertura 230 V;
   la presa C8 resta sulla parete destra, chiusa nel suo vanetto sotto la copertura;
+- **display OLED SSD1306 0,96" (128 × 64)** sulla parete frontale (lato SW1), nel vano libero: finestra svasata
+  e quattro pioli Ø1,8 con colletti da 2,2 mm per un modulo 27,3 × 27,8 con fori Ø2 a 2 mm dai bordi; cavi con
+  dupont volanti. Le misure del modulo sono parametri in cima al file: controllale con `part = "oled_test"`;
 - **niente pretranciati tondi** sul lato sinistro (resta la feritoia dei morsetti J9);
 - **coperchio senza fissaggio della breadboard**: niente dentini, barra e pomelli; la breadboard 165 × 90 si incolla
   sul fondo del vassoio con il suo adesivo;

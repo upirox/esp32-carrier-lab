@@ -29,6 +29,8 @@ for p in [(x0+2.8, y0+2.8), (x0+2.8, 24), (40, bw0+2.3), (72, bw0+2.3)]: C(*p, 2
 for h in [(4, 3.5), (88, 3.5), (4, 119), (88, 119)]: C(*h, 3.5, fc='c')
 R(x1, x1+wall, 39.5, 64, fc='r'); R(x1, x1+wall, 76, 98.5, fc='r'); R(x1, x1+wall, 67.8, 74.8, fc='m')
 R(6, 63, y1, y1+wall, fc='r')
+ok = (-54.5-7.5)/2 + 2
+R(x1, x1+wall, ok-12, ok+12, fc='c'); R(x1-3.4, x1-2.2, ok-13.65, ok+13.65, fc='navy'); txt(x1-9, ok, 'OLED', fontsize=8)
 for ky in (y0+6, y1-6): R(x1+wall, x1+wall+10, ky-5, ky+5, fc='#bbb', ec='k')
 txt(x0-wall-4, (y0+y1)/2, 'cerniera', fontsize=9)
 txt(x1+wall+6, (y0+y1)/2, 'morsetti / SW1', fontsize=9)

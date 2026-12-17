@@ -19,10 +19,11 @@ scad = r'''// ==================================================================
 //  X KiCad punta verso il basso e Y KiCad verso sinistra.
 //  Parti: "base", "lid" (coperchio-vassoio), "cover" (copertura fissa 230 V),
 //         "leg" (gamba ribaltabile del coperchio, stampane 2),
+//         "oled_test" (tratto di parete con finestra e pioli del display, per provare il modulo),
 //         "all" (chiusa), "open" (coperchio aperto con breadboard)
 //  Esporta ogni parte: imposta part, F6, File > Export > STL.
 // =====================================================================
-part = "all";           // "base" | "lid" | "cover" | "leg" | "all" | "open"
+part = "all";           // "base" | "lid" | "cover" | "leg" | "oled_test" | "all" | "open"
 $fn = 48;
 
 // ---------- PCB ----------
@@ -60,6 +61,18 @@ part_kx = 13;      // parete divisoria vano presa / vano libero
 sep_x1  = 84;      // fine della parete di separazione 230 V (copertura fino a 80)
 // interruttore SW1
 sw_axis_h = 7;  sw_ky = 71.3;  sw_d = 7;
+// display OLED SSD1306 0,96" 128 x 64 sulla parete frontale (lato SW1), nel vano libero.
+// Modulo tipico 27,3 x 27,8 mm, fori Ø2 a 2 mm dai bordi, vetro spesso ~1,5 mm sul davanti.
+// Misure diverse tra produttori: controlla il tuo modulo e la stampa di prova (part = "oled_test").
+oled_w  = 27.3;  oled_h = 27.8;          // scheda: larghezza (lungo la parete) e altezza
+oled_hx = 23.3;  oled_hz = 23.8;         // interasse dei fori
+oled_pcb = 1.2;                          // spessore della scheda
+oled_gap = 2.2;                          // dalla parete alla faccia anteriore della scheda: vetro + gioco
+peg_d   = 1.8;  collar_d = 3.6;          // pioli (nei fori Ø2) e colletti distanziali
+oled_win = [24, 14];                     // finestra (area attiva 21,7 x 10,9 + margine)
+oled_win_dz = 0;                         // spostamento della finestra dal centro della scheda (+ = verso i pin)
+oled_ky = (y0 + bw1) / 2 + 2;            // centro lungo la parete: vano libero, 0,5 mm dalla colonnina di chiusura
+oled_z  = 19;                            // centro in altezza (scheda da z 5 a z 33, pin in alto)
 
 // ---------- coperchio-vassoio ----------
 lid_t  = 3;        // piano del coperchio
@@ -126,6 +139,11 @@ module base() {
         let(za = (inlet_z+dz-4 < floor_t+1) ? 0 : inlet_z+dz-4) kbox(inlet_kx-4, inlet_kx+4, y0-0.5, y0+inlet_pad, za, inlet_z+dz+4-za);
       // colonnine della copertura 230 V
       for (p = cov_posts) kcyl(p[0], p[1], 0, cov_z, p[2]);
+      // display OLED: colletti distanziali e pioli sulla faccia interna della parete frontale
+      for (dy = [-oled_hx/2, oled_hx/2]) for (dz = [-oled_hz/2, oled_hz/2]) {
+        translate([x1+0.01, -(oled_ky+dy), oled_z+dz]) rotate([0,-90,0]) cylinder(h=oled_gap+0.01, d=collar_d);
+        translate([x1-oled_gap, -(oled_ky+dy), oled_z+dz]) rotate([0,-90,0]) cylinder(h=oled_pcb+1.5, d=peg_d, $fn=16);
+      }
       // orecchie esterne per le viti di chiusura (lato morsetti)
       for (ky = lugs) {
         kbox(x1+wall-0.5, x1+wall+lug_s, ky-lug_s/2, ky+lug_s/2, 0, H);
@@ -160,6 +178,12 @@ module base() {
       translate([inlet_kx, -(y0-wall)+1, inlet_z+dz]) rotate([90,0,0]) cylinder(h=wall+inlet_pad+2, d=m2_hole);
       translate([inlet_kx, -(y0+inlet_pad)-0.01, inlet_z+dz]) rotate([-90,0,0]) rotate([0,0,30])
         cylinder(h=nut_h, d=nut_af/cos(30), $fn=6);
+    }
+    // finestra del display, svasata verso l'esterno
+    hull() {
+      kbox(x1-1, x1+0.5, oled_ky-oled_win[0]/2, oled_ky+oled_win[0]/2, oled_z+oled_win_dz-oled_win[1]/2, oled_win[1]);
+      kbox(x1+wall-0.01, x1+wall+1, oled_ky-oled_win[0]/2-2, oled_ky+oled_win[0]/2+2,
+           oled_z+oled_win_dz-oled_win[1]/2-2, oled_win[1]+4);
     }
     // lato morsetti: interruttore, morsetti J5 e J3
     hull() for (dz = [-1.5, 1.5]) wallhole_x(x1, sw_ky, top_z+sw_axis_h+dz, sw_d);
@@ -281,6 +305,8 @@ module ghost() {
   color("gray", 0.6)  kbox(33.4, 79.1, 2, 27.7, top_z, 21.5);        // IRM-10
   color("blue", 0.5)  kbox(1.5, 53.3, 81.3, 106.7, top_z+8.5, 1.6);   // DevKit C6
   color("blue", 0.3)  kbox(-6.4, 1.5, 83.2, 104.8, top_z+8.5, 3);     // antenna
+  color("navy", 0.6)  kbox(x1-oled_gap-oled_pcb, x1-oled_gap, oled_ky-oled_w/2, oled_ky+oled_w/2,
+                           oled_z-oled_h/2, oled_h);                    // OLED
   color("black",0.6)  kbox(inlet_kx-inlet_flange[0]/2, inlet_kx+inlet_flange[0]/2, y0-wall-3, y0-wall,
                            inlet_z-inlet_flange[1]/2, inlet_flange[1]);
   color("black",0.4)  kbox(inlet_kx-inlet_body[0]/2, inlet_kx+inlet_body[0]/2, y0-wall, y0+inlet_depth-wall,
@@ -293,6 +319,11 @@ if (part == "base")  base();
 if (part == "lid")   rotate([180,0,0]) translate([0,0,-(Ht+lid_t)]) lid();
 if (part == "cover") rotate([180,0,0]) translate([0,0,-(cov_z+cov_t)]) cover();
 if (part == "leg")   leg();
+// prova veloce del display: solo il tratto di parete con finestra e pioli (e la striscia di fondo)
+if (part == "oled_test") intersection() {
+  base();
+  kbox(x1-14, x1+wall+0.5, oled_ky-oled_w/2-4, oled_ky+oled_w/2+4, -0.5, oled_z+oled_h/2+3);
+}
 // vista d'insieme: parti sollevate di 0,2 mm (a contatto CGAL segnala "not 2-manifold")
 if (part == "all")  { base(); %ghost(); color("orange",0.7) translate([0,0,0.2]) cover();
                       color("silver",0.5) translate([0,0,0.2]) lid();
