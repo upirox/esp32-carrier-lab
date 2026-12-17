@@ -61,7 +61,6 @@ oled_gap = 2.2;                          // dalla parete alla faccia anteriore d
 peg_d   = 1.8;  collar_d = 3.6;          // pioli (nei fori Ø2) e colletti distanziali
 oled_win = [24, 14];                     // finestra (area attiva 21,7 x 10,9 + margine)
 oled_win_dz = 0;                         // spostamento della finestra dal centro della scheda (+ = verso i pin)
-oled_ky = (y0 + bw1) / 2 + 2;            // centro lungo la parete: vano libero, 0,5 mm dalla colonnina di chiusura
 oled_z  = 19;                            // centro in altezza (scheda da z 5 a z 33, pin in alto)
 
 // ---------- coperchio-vassoio ----------
@@ -103,6 +102,8 @@ cov_posts = [[x0+2.8, y0+2.8, 6], [x0+2.8, 24, 6], [40, bw0+2.3, 5], [72, bw0+2.
 tray_y0 = y0 - wall + rim_t;  tray_y1 = y1 + wall - rim_t;  tc = (tray_y0 + tray_y1)/2;
 rim_in  = x0 - wall + rim_t;            // faccia interna del bordo lato cerniera
 // vassoio libero: breadboard 165 x 90 incollata con il suo adesivo
+// display OLED: centro lungo la parete frontale, nel vano libero, 0,5 mm dalla colonnina di chiusura
+oled_ky = (y0 + bw1) / 2 + 2;            // centro lungo la parete: vano libero, 0,5 mm dalla colonnina di chiusura
 function hz(h) = Ht - h;
 
 module kbox(xa_, xb, ya, yb, z0, h) translate([xa_, -yb, z0]) cube([xb-xa_, yb-ya, h]);
