@@ -114,7 +114,7 @@ Variante della v2 per le carrier senza PowerBoost (JP1 chiuso), con le stesse di
 - **display OLED SSD1306 0,96" (128 × 64, SPI)** sulla parete frontale (lato SW1), nel vano libero, con lo stesso
   montaggio della placca di [esp32-nuki-fingerprint](https://github.com/upirox/esp32-nuki-fingerprint): finestra
   23 × 12,5 svasata verso l'esterno e quattro colonnine Ø4 alte 1,7 mm (il vetro) con piolo Ø1,7 nei fori della
-  scheda (interasse 22 × 21,6, misurato sul modulo). Cavi con dupont volanti. Prova: `part = "oled_test"`;
+  scheda (interasse 22 × 21,6, misurato sul modulo). Cavi con dupont volanti. Prova veloce: [`case/v3/oled-test-frame.scad`](case/v3/oled-test-frame.scad), stampato piatto;
 - **niente pretranciati tondi** sul lato sinistro (resta la feritoia dei morsetti J9);
 - **coperchio senza fissaggio della breadboard**: niente dentini, barra e pomelli; la breadboard 165 × 90 si incolla
   sul fondo del vassoio con il suo adesivo;
