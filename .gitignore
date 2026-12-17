@@ -11,3 +11,4 @@ fp-info-cache
 gerber/
 *.stl
 secrets.yaml
+case/*/stl/

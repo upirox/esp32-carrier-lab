@@ -68,6 +68,13 @@ si cambia soprattutto lo zoccolo e la piedinatura.
 ## Scatole (OpenSCAD)
 
 Ogni scatola è un singolo file `.scad` con tutti i parametri in cima. Imposta `part`, premi F6 ed esporta l'STL.
+Per esportare tutte le parti in un colpo solo (un STL per parte, in una cartella `stl/` accanto al `.scad`):
+
+```sh
+cd case/strumenti
+./esporta_stl.sh ../v3/esp32c6-lab-carrier-case-v3.scad base lid cover leg
+```
+
 I file `.scad` sono generati dagli script `gen_case*.py` accanto, che prendono le coordinate dalla PCB e il logo
 da `pcb/generatori/`.
 
