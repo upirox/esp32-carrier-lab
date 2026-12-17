@@ -99,6 +99,18 @@ da `pcb/generatori/`.
 **Batterie**: le due 18650 vanno **in parallelo** (il PowerBoost lavora con una sola cella), uguali tra loro e portate
 alla stessa tensione prima di inserirle.
 
+**v3 (senza UPS)** — [`case/v3/esp32c6-lab-carrier-case-v3.scad`](case/v3/esp32c6-lab-carrier-case-v3.scad)
+Variante della v2 per le carrier senza PowerBoost (JP1 chiuso), con le stesse dimensioni esterne:
+- parti: `base`, `lid`, `cover`, `leg` (×2) (anteprime: `all`, `open`);
+- **niente culle 18650**: al loro posto un vano libero, aperto verso la PCB oltre la copertura 230 V;
+  la presa C8 resta sulla parete destra, chiusa nel suo vanetto sotto la copertura;
+- **niente pretranciati tondi** sul lato sinistro (resta la feritoia dei morsetti J9);
+- **coperchio senza fissaggio della breadboard**: niente dentini, barra e pomelli; la breadboard 165 × 90 si incolla
+  sul fondo del vassoio con il suo adesivo;
+- cerniera, copertura 230 V, chiusura con inserti M2 e gambe ribaltabili come la v2.
+
+![Scatola v3](case/v3/v3_schema.png)
+
 ## ESPHome
 
 [`esphome/carrier-c6-sht45-led.yaml`](esphome/carrier-c6-sht45-led.yaml): SHT45 su I²C (GPIO21/22) e LED RGB della
