@@ -15,12 +15,22 @@ shift
 PARTS="${*:-base lid cover leg}"
 
 if [ -z "$OPENSCAD" ]; then
-  if [ -x /Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD ]; then
-    OPENSCAD=/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD
-  else
-    OPENSCAD=openscad
-  fi
+  # macOS: qualsiasi app OpenSCAD*.app (anche le versioni nightly) in /Applications o ~/Applications
+  for app in /Applications/OpenSCAD*.app "$HOME"/Applications/OpenSCAD*.app; do
+    if [ -x "$app/Contents/MacOS/OpenSCAD" ]; then OPENSCAD="$app/Contents/MacOS/OpenSCAD"; break; fi
+  done
 fi
+if [ -z "$OPENSCAD" ] && command -v mdfind >/dev/null 2>&1; then
+  app=$(mdfind "kMDItemContentType == 'com.apple.application-bundle' && kMDItemFSName == 'OpenSCAD*'" | head -n 1)
+  [ -n "$app" ] && [ -x "$app/Contents/MacOS/OpenSCAD" ] && OPENSCAD="$app/Contents/MacOS/OpenSCAD"
+fi
+[ -n "$OPENSCAD" ] || OPENSCAD=openscad
+command -v "$OPENSCAD" >/dev/null 2>&1 || [ -x "$OPENSCAD" ] || {
+  echo "OpenSCAD non trovato. Indica il percorso, es.:"
+  echo "  OPENSCAD=\"/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD\" $0 $SCAD $PARTS"
+  exit 1
+}
+echo "OpenSCAD: $OPENSCAD"
 
 OUT="$(dirname "$SCAD")/stl"
 mkdir -p "$OUT"
