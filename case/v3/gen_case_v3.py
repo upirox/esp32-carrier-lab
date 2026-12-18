@@ -77,7 +77,11 @@ oled_hx = 22;  oled_hz = 21.6;           // interasse dei fori della scheda
 peg_d   = 1.7;  peg_h = 2.5;             // pioli: sporgono di peg_h oltre la scheda
 oled_pins = [19, 3.2];                   // scanalatura dei pin: 7 pin passo 2,54 + margine, altezza
 oled_pins_top = 2.2;                     // asse dei pin dal bordo superiore della scheda
-oled_pins_d = 0.4;                       // profondita' oltre lo scasso (resta 0,4 mm davanti ai pin)
+oled_pins_d = 0;                         // profondita' oltre lo scasso: 0 nella scatola. La parete si stampa in
+                                         // verticale, e 0,4 mm di pelle sono meno di un perimetro: il slicer
+                                         // la scarta e la scanalatura diventa una feritoia passante. (Nel telaio
+                                         // di prova, stampato piatto, 0,4 mm sono 2 strati e reggono.)
+                                         // Con 0 i pin hanno lo spazio del vetro (1,7 mm): accorciali a ~1,5 mm.
 oled_z  = 19;                            // centro della scheda in altezza (da z 6 a z 32, pin in alto)
 
 // ---------- coperchio-vassoio ----------
@@ -194,8 +198,9 @@ module base() {
       kbox(x1+wall, x1+wall+0.01, oled_ky-oled_win[0]/2-oled_skin, oled_ky+oled_win[0]/2+oled_skin,
            oled_z+oled_win_dz-oled_win[1]/2-oled_skin, oled_win[1]+2*oled_skin);
     }
-    kbox(oled_xf-0.01, oled_xf+oled_pins_d, oled_bky-oled_pins[0]/2, oled_bky+oled_pins[0]/2,
-         oled_z+oled_h/2-oled_pins_top-oled_pins[1]/2, oled_pins[1]);
+    if (oled_pins_d > 0)
+      kbox(oled_xf-0.01, oled_xf+oled_pins_d, oled_bky-oled_pins[0]/2, oled_bky+oled_pins[0]/2,
+           oled_z+oled_h/2-oled_pins_top-oled_pins[1]/2, oled_pins[1]);
     // lato morsetti: interruttore, morsetti J5 e J3
     hull() for (dz = [-1.5, 1.5]) wallhole_x(x1, sw_ky, top_z+sw_axis_h+dz, sw_d);
     kbox(x1-1, x1+wall+1, 39.5, 64,  top_z+1, 8);
